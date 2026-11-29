@@ -27,7 +27,8 @@ jobs:
           args: -color -shellcheck= -pyflakes=
   checks-and-web:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # The full Storybook catalog captures every story at two viewport sizes.
+    timeout-minutes: 90
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       EXPO_NO_TELEMETRY: "1"
