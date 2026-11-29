@@ -120,15 +120,16 @@ export function ReviewCard({
     ? `${shortcutLabel(reviewerSettings.shortcuts.reveal)} / ↵`
     : "↵";
   return (
-    <article className="flex min-w-0 min-h-[400px] flex-col overflow-hidden rounded-2xl border border-border bg-card px-5 pt-5 sm:px-8 sm:pt-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+    <article className="flex min-w-0 min-h-[400px] flex-col rounded-2xl border border-border bg-card px-4 pt-3 sm:px-8 sm:pt-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border pb-2 sm:gap-4 sm:pb-5">
         {session && card && (
           <p className="text-sm leading-6 text-muted-foreground" role="status">
             <span className="font-medium text-foreground">{session.remaining} remaining</span>
-            <span className="ml-3">{session.reviewed} reviewed this session</span>
-            <br />
-            {session.newCards} new · {session.learningCards} learning ·{" "}
-            {session.remaining - session.newCards - session.learningCards} review
+            <span className="ml-3 hidden sm:inline">{session.reviewed} reviewed this session</span>
+            <span className="hidden sm:block">
+              {session.newCards} new · {session.learningCards} learning ·{" "}
+              {session.remaining - session.newCards - session.learningCards} review
+            </span>
           </p>
         )}
         <ReviewCardActions
@@ -153,7 +154,7 @@ export function ReviewCard({
           />
           <div
             {...controls.gestureHandlers}
-            className="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-center py-10 sm:py-12"
+            className="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-center py-5 sm:py-12"
           >
             {showAnswer && <ReviewQuestionContext card={card} mediaUrls={inlineMediaUrls} />}
             <span className="mb-4 text-sm font-medium text-muted-foreground">
@@ -191,21 +192,14 @@ export function ReviewCard({
             </div>
           )}
           {showAnswer ? (
-            <div className="-mx-5 mt-auto flex flex-col items-center gap-4 border-t border-border bg-muted/20 px-5 py-6 sm:-mx-8 sm:px-8">
-              <span className="text-sm text-[var(--muted)]" role={saving ? "status" : undefined}>
-                {saving ? "Saving review…" : "How well did you recall it?"}
-              </span>
-              <ReviewRatingButtons
-                disabled={disabled || saving}
-                keyboardActive={keyboardActive}
-                delays={ratingDelays}
-                shortcuts={reviewerSettings.shortcuts}
-                onRate={onRate}
-              />
-              <p className="text-xs text-muted-foreground text-center">
-                Again: forgot · Hard: difficult · Good: recalled · Easy: effortless
-              </p>
-            </div>
+            <ReviewRatingBar
+              disabled={disabled || saving}
+              saving={saving}
+              keyboardActive={keyboardActive}
+              delays={ratingDelays}
+              shortcuts={reviewerSettings.shortcuts}
+              onRate={onRate}
+            />
           ) : (
             <Button
               size="default"
@@ -242,6 +236,29 @@ export function ReviewCard({
         />
       )}
     </article>
+  );
+}
+
+function ReviewRatingBar({
+  saving,
+  ...props
+}: Parameters<typeof ReviewRatingButtons>[0] & { readonly saving: boolean }) {
+  const hintClass = saving
+    ? "text-sm text-muted-foreground"
+    : "sr-only sm:not-sr-only sm:text-sm sm:text-muted-foreground";
+  return (
+    <div
+      aria-label="Recall ratings"
+      className="sticky bottom-0 z-10 -mx-4 mt-auto flex flex-col items-center gap-2 rounded-b-2xl border-t border-border bg-card px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:static sm:-mx-8 sm:gap-4 sm:px-8 sm:py-6"
+    >
+      <span className={hintClass} role={saving ? "status" : undefined}>
+        {saving ? "Saving review…" : "How well did you recall it?"}
+      </span>
+      <ReviewRatingButtons {...props} />
+      <p className="sr-only sm:not-sr-only sm:text-center sm:text-xs sm:text-muted-foreground">
+        Again: forgot · Hard: difficult · Good: recalled · Easy: effortless
+      </p>
+    </div>
   );
 }
 

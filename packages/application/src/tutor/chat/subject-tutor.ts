@@ -2,6 +2,11 @@ import { Effect } from "effect";
 import { selectTutorContextHistory, type TutorContext } from "@recall/ai-core";
 import type { KnowledgeArea } from "@recall/domain";
 import type { createTutorApi } from "../transport/tutor-api";
+export const subjectTutorStarters = [
+  { label: "Explain a card", prompt: "Help me understand this card: " },
+  { label: "Quiz me", prompt: "Quiz me on this subject, one question at a time." },
+] as const;
+
 export type SubjectDialogue = TutorContext["history"];
 export function askSubjectTutor(
   api: ReturnType<typeof createTutorApi>,

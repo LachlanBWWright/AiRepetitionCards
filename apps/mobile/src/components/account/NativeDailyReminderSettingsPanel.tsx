@@ -2,93 +2,18 @@ import { NativeButton } from "@recall/ui-native";
 
 import { NativeCollapsibleTrigger, NativeCollapsibleContent } from "@recall/ui-native";
 
-import { useCallback, useEffect, useState } from "react";
-import { AppState, Linking, Platform, Text, View } from "react-native";
+import { useState } from "react";
+import { Linking, Platform, Text, View } from "react-native";
 import { Effect, Either } from "effect";
 import { NativeTimePicker } from "@recall/ui-native";
-import {
-  defaultNativeDailyReminderSettings,
-  installNativeDailyReminderResponses,
-  readNativeDailyReminderSettings,
-  restoreNativeDailyReminder,
-  saveNativeDailyReminder,
-  type NativeDailyReminderFailure,
-} from "../../storage/workspace/native-daily-reminders";
+import type { useNativeDailyReminders } from "./useNativeDailyReminders";
 
-function errorMessage(error: NativeDailyReminderFailure): string {
-  switch (error.reason) {
-    case "permission-denied":
-      return "Notifications are blocked. Allow them in device settings, then enable the reminder again.";
-    case "invalid-settings":
-      return "Reminder settings are invalid. Choose a valid time and save them again.";
-    case "storage":
-      return "Could not save reminder settings on this device. Please retry.";
-    case "unavailable":
-      return "Could not update device notifications. Scheduling is not confirmed; please retry.";
-  }
-}
-export function useNativeDailyReminders(onOpenToday: () => void) {
-  const [settings, setSettings] = useState(defaultNativeDailyReminderSettings);
-  const [ready, setReady] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
-  useEffect(() => {
-    let mounted = true;
-    const isMounted = () => mounted;
-    const refresh = async () => {
-      const result = await Effect.runPromise(Effect.either(restoreNativeDailyReminder));
-      if (!isMounted()) return;
-      if (Either.isRight(result)) setSettings(result.right);
-      else {
-        setNotice(errorMessage(result.left));
-        const stored = await Effect.runPromise(Effect.either(readNativeDailyReminderSettings));
-        if (isMounted() && Either.isRight(stored)) setSettings(stored.right);
-      }
-      if (isMounted()) {
-        if (Either.isLeft(responses)) setNotice(errorMessage(responses.left));
-        setReady(true);
-      }
-    };
-    const responses = Effect.runSync(
-      Effect.either(installNativeDailyReminderResponses(onOpenToday)),
-    );
-    void refresh();
-    const appState = AppState.addEventListener("change", (state) => {
-      if (state === "active") void refresh();
-    });
-    return () => {
-      mounted = false;
-      appState.remove();
-      if (Either.isRight(responses)) responses.right();
-    };
-  }, [onOpenToday]);
-  const save = useCallback(async (enabled: boolean, hour: number, minute: number) => {
-    setBusy(true);
-    const result = await Effect.runPromise(
-      Effect.either(saveNativeDailyReminder({ enabled, hour, minute })),
-    );
-    if (Either.isRight(result)) {
-      setSettings(result.right);
-      setNotice(enabled ? "Reminder saved." : "Daily reminder disabled.");
-    } else {
-      setNotice(errorMessage(result.left));
-      const stored = await Effect.runPromise(Effect.either(readNativeDailyReminderSettings));
-      if (Either.isRight(stored)) setSettings(stored.right);
-    }
-    setBusy(false);
-  }, []);
-  const markCleared = useCallback(() => {
-    setSettings(defaultNativeDailyReminderSettings);
-    setNotice("Reminder disabled.");
-  }, []);
-  return { settings, ready, busy, notice, save, markCleared };
-}
 export function NativeDailyReminderSettingsPanel({
   controller,
 }: {
   readonly controller: ReturnType<typeof useNativeDailyReminders>;
 }) {
-  const { settings, ready, busy, notice, save } = controller;
+  const { settings, ready, busy, notice, permissionBlocked, save } = controller;
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [draftTime, setDraftTime] = useState<Date | null>(null);
   const [timePickerVisible, setTimePickerVisible] = useState(false);
@@ -124,11 +49,18 @@ export function NativeDailyReminderSettingsPanel({
         Remind me to study each day, even when the app is closed.
       </Text>
       <Text className={"text-recall-ink text-[14px] leading-[21px]"}>
-        Status: {!ready ? "Loading…" : settings.enabled ? "Enabled" : "Disabled"}
+        Status:{" "}
+        {!ready
+          ? "Loading…"
+          : permissionBlocked
+            ? "Notifications blocked"
+            : settings.enabled
+              ? "Enabled"
+              : "Disabled"}
       </Text>
       <NativeButton
         label={`Reminder time · ${selectedTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`}
-        variant="default"
+        variant="secondary"
         disabled={!ready || busy}
         onPress={() => {
           setTimePickerVisible(true);
@@ -146,11 +78,26 @@ export function NativeDailyReminderSettingsPanel({
           }}
         />
       ) : null}
-      <NativeButton
-        label={busy ? "Saving…" : settings.enabled ? "Save reminder time" : "Enable daily reminder"}
-        disabled={!ready || busy}
-        onPress={() => void apply(true)}
-      />
+      {permissionBlocked ? (
+        <View className="gap-2 rounded-xl border border-recall-line p-3">
+          <Text accessibilityLiveRegion="polite" className="text-recall-ink">
+            Allow Recall notifications in device settings, then return to save your reminder time.
+          </Text>
+          <NativeButton
+            label="Open device settings"
+            disabled={busy}
+            onPress={() => void openSettings()}
+          />
+        </View>
+      ) : (
+        <NativeButton
+          label={
+            busy ? "Saving…" : settings.enabled ? "Save reminder time" : "Enable daily reminder"
+          }
+          disabled={!ready || busy}
+          onPress={() => void apply(true)}
+        />
+      )}
       {settings.enabled ? (
         <NativeButton
           label="Disable reminder"
@@ -168,13 +115,15 @@ export function NativeDailyReminderSettingsPanel({
       />
       <NativeCollapsibleContent open={detailsVisible}>
         <View className={"gap-4"}>
-          <NativeButton
-            label="Open notification permissions"
-            variant="default"
-            onPress={() => {
-              void openSettings();
-            }}
-          />
+          {!permissionBlocked && (
+            <NativeButton
+              label="Open notification permissions"
+              variant="default"
+              onPress={() => {
+                void openSettings();
+              }}
+            />
+          )}
           <Text className={"text-recall-ink text-[14px] leading-[21px]"}>
             Uses your device’s current timezone. Focus modes, battery restrictions and Android alarm
             settings can delay delivery.

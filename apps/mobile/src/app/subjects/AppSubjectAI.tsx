@@ -1,3 +1,5 @@
+import { NativeButton } from "@recall/ui-native";
+import { NativeAppTab } from "../../navigation";
 import { AppAgentHandover } from "./AppAgentHandover";
 import { View } from "react-native";
 import { Effect, Either } from "effect";
@@ -64,6 +66,13 @@ function SubjectAI({
       )}
       {(model.subjectMode === "improve" || materials) && (
         <View className="min-h-0 flex-1">
+          {!materials && !model.tutorApi && (
+            <NativeButton
+              label="AI settings"
+              variant="secondary"
+              onPress={() => model.setActiveTab(NativeAppTab.Account)}
+            />
+          )}
           <NativeKnowledgeNotebookPanel
             key={materials ? "materials" : "improve"}
             sessionOnly={!materials}

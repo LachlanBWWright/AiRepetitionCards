@@ -31,7 +31,7 @@ export function AppAgentHandover({
   return (
     <View className="px-4">
       <NativeCollapsible
-        title="Use external AI"
+        title="Copy to external AI"
         open={open}
         onToggle={() => {
           setOpen((value) => !value);

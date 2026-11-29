@@ -89,9 +89,9 @@ export function KnowledgeAreaCardLibraryTools(props: KnowledgeAreaCardLibraryToo
     <Dialog open={scanDuplicates} onOpenChange={setScanDuplicates}>
       <div className="flex flex-col gap-2">
         <div
-          className={`grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 ${hasObjectives ? "lg:grid-cols-[minmax(0,1fr)_13rem_auto]" : ""}`}
+          className={`grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 ${hasObjectives ? "grid-cols-[minmax(0,1fr)_minmax(7rem,36%)_auto] lg:grid-cols-[minmax(0,1fr)_13rem_auto]" : ""}`}
         >
-          <div className={`relative min-w-0 ${hasObjectives ? "col-span-2 lg:col-span-1" : ""}`}>
+          <div className="relative min-w-0">
             <FieldLabel htmlFor={`${fieldId}-search`} className="sr-only">
               Search cards
             </FieldLabel>
@@ -107,7 +107,7 @@ export function KnowledgeAreaCardLibraryTools(props: KnowledgeAreaCardLibraryToo
               onChange={(event) => {
                 setSearch(event.target.value);
               }}
-              placeholder="Search questions, answers or tags…"
+              placeholder="Search cards…"
             />
           </div>
           <KnowledgeAreaCardLibraryObjectiveFilter

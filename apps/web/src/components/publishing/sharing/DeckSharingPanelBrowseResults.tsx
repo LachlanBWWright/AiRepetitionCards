@@ -22,7 +22,7 @@ function DeckCard({ deck, selected, onSelect, loadDetail, onOpenDeck, initialTok
     <article className="flex min-w-0 flex-col gap-3">
       <Button
         size="row"
-        variant="default"
+        variant="secondary"
         className="w-full min-w-0 flex-col items-stretch text-left"
         aria-pressed={selected}
         onClick={() => {
@@ -31,20 +31,20 @@ function DeckCard({ deck, selected, onSelect, loadDetail, onOpenDeck, initialTok
         }}
       >
         <span className="flex items-start justify-between gap-3">
-          <span className="font-semibold">{deck.title}</span>
-          <span>
-            v{deck.version} · {deck.cardCount} cards
+          <span className={selected ? "font-semibold underline" : "font-semibold"}>
+            {deck.title}
           </span>
+          <span>{deck.cardCount} cards</span>
         </span>
         <span className="text-sm mt-1 block line-clamp-2">
           {deck.description || "No description provided."}
         </span>
         <span className="text-xs mt-2 block">
-          {deck.authorName} · {deck.language} · {deck.visibility}
+          By {deck.authorName}
           {deck.status === "withdrawn" ? " · withdrawn" : ""}
         </span>
         {deck.tags.length > 0 ? (
-          <span className="text-xs mt-2 block">{deck.tags.join(" · ")}</span>
+          <span className="text-xs mt-2 block">{deck.tags.join(", ")}</span>
         ) : null}
         {deck.catalog ? (
           <span className="text-xs mt-2 block">

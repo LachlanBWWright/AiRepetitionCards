@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { InvalidShareLink } from "@/components/publishing/sharing/InvalidShareLink";
 import { Either, Schema } from "effect";
 import { ReadPublishedKnowledgeAreaRequestSchema } from "@recall/contracts";
 import RecallDashboard from "@/features/dashboard/RecallDashboard";
@@ -16,13 +16,7 @@ export default async function SharedKnowledgeAreaPage({
     shareToken: query.token ?? null,
   });
   if (Either.isLeft(request)) {
-    return (
-      <main className="mx-auto mt-12 w-full max-w-5xl rounded-xl border bg-card p-5 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Invalid share link</h1>
-        <p>Ask the sender for a complete share link.</p>
-        <Link href="/">Open your workspace</Link>
-      </main>
-    );
+    return <InvalidShareLink />;
   }
   return (
     <RecallDashboard

@@ -35,7 +35,7 @@ export function CardBrowserDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="secondary" disabled={disabled}>
+        <Button variant="secondary" size="sm" disabled={disabled}>
           Browse cards
         </Button>
       </DialogTrigger>

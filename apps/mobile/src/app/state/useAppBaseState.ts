@@ -8,7 +8,7 @@ import type { WorkspaceMediaClearResult } from "@recall/application";
 import type { Workspace, ReviewEvent } from "@recall/domain";
 import type { MediaStore, WorkspaceStore } from "@recall/local-store";
 import { NativeAppTab as AppTab, type NativeAppTab } from "../../navigation";
-import { useNativeDailyReminders } from "../../components/account/NativeDailyReminderSettingsPanel";
+import { useNativeDailyReminders } from "../../components/account/useNativeDailyReminders";
 import { useNativeChatGPTAuth } from "../../hooks/use-native-chatgpt";
 import { createNativeForkOperationStore } from "../../storage/publishing/native-fork-operation-store";
 import { createNativePublicationOperationStore } from "../../storage/publishing/native-publication-operation-store";

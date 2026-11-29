@@ -119,7 +119,7 @@ Regression checks build actual SQLite collections and round-trip their APKG arch
 legacy and normalized readers. They cover shared custom notes, reversed templates, scheduling
 baselines, genuine imported review evidence, public scheduling reset, unsafe-template rejection
 note-only media in APKG, canonical ZIP and portable ZIP, genuine private log export, stable-GUID
-reimports, ambiguous-match rejection, larger imports and native occlusion geometry. An optional external-backend regression was also run against Anki 26.9.3: Anki imported the
+reimports, ambiguous-match rejection, larger imports and native occlusion geometry. An optional external-backend regression was also run against Anki 26.9.4: Anki imported the
 custom/reversed package with private scheduling, suspension, FSRS memory and genuine answer
 history, then exported modern APKG and COLPKG packages that Recall successfully read. This does not establish
 acceptance by every Anki release or replace a physical-device/native sharing test.
@@ -127,11 +127,18 @@ acceptance by every Anki release or replace a physical-device/native sharing tes
 To repeat the external-backend check without changing project dependencies (Python/pip required):
 
 ```sh
-python3 -m pip install --target /tmp/recall-anki-python anki==26.9.3
+python3 -m pip install --target /tmp/recall-anki-python anki==26.9.4
 PYTHONPATH=/tmp/recall-anki-python RECALL_TEST_ANKI_BACKEND=1 pnpm --filter @recall/verification test anki-backend.test.ts
 ```
 
 The ordinary test suite skips that external check unless explicitly enabled.
+Five licensed APKG fixtures also exercise import, local review, reimport and
+export/return through Recall's SQLite reader. The checks compare card text,
+tags, media identities and review counts. The reimport checks compare the
+local schedule and history after an answer has been recorded. Export preserves
+the attribute-free formatting and existing HTML entities in imported note fields
+and templates. Imported active markup and unsupported template logic stay
+outside the supported format.
 
 Protocol references: [Anki card data](https://github.com/ankitects/anki/blob/main/rslib/src/storage/card/data.rs),
 [queue semantics](https://github.com/ankitects/anki/blob/main/rslib/src/card/mod.rs), and

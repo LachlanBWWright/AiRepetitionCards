@@ -138,12 +138,6 @@ export const requestedStories = [
   },
   {
     title: "Screens/Native App Shell",
-    name: "Navigation · Tutor (native)",
-    file: "native-navigation-tutor.png",
-    viewport: { width: 390, height: 844 },
-  },
-  {
-    title: "Screens/Native App Shell",
     name: "Navigation · Sharing (native)",
     file: "native-navigation-sharing.png",
     viewport: { width: 390, height: 844 },

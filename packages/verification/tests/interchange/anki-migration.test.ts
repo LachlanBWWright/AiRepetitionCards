@@ -2,7 +2,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { mkdtemp, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Effect, Either, Schema } from "effect";
@@ -26,9 +26,9 @@ import {
   importAnkiApkg,
   decodeAnkiScheduling,
   type AnkiSqliteWriter,
-  type AnkiExportFailure,
 } from "@recall/application";
 import { readAnkiSqliteInDesktop } from "../../../../apps/desktop/src/main/ipc/anki-sqlite-reader";
+import { writeAnkiTestDatabase as writer } from "./anki-test-database";
 const now = new Date("2026-10-20T12:00:00Z");
 const area: LearningArea = {
   id: createAreaId("test-area"),
@@ -90,28 +90,6 @@ const mediaStore = {
   delete: () => Effect.void,
   list: Effect.succeed([]),
 };
-const writer: AnkiSqliteWriter = (statements) =>
-  Effect.tryPromise({
-    try: async () => {
-      const directory = await mkdtemp(join(tmpdir(), "recall-anki-export-"));
-      const path = join(directory, "collection.anki2");
-      try {
-        const database = new DatabaseSync(path);
-        try {
-          for (const statement of statements) {
-            if (statement.parameters.length === 0) database.exec(statement.sql);
-            else database.prepare(statement.sql).run(...statement.parameters);
-          }
-        } finally {
-          database.close();
-        }
-        return new Uint8Array(await readFile(path));
-      } finally {
-        await rm(directory, { recursive: true, force: true });
-      }
-    },
-    catch: (): AnkiExportFailure => ({ _tag: "AnkiExportFailure", reason: "database-failed" }),
-  });
 
 await test("real Anki SQLite packages round-trip custom notes, reversed templates, and opt-in schedules", async () => {
   const bytes = await Effect.runPromise(

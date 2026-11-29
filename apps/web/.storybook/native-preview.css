@@ -17,4 +17,17 @@
   --color-recall-action: var(--recall-action);
   --color-recall-danger: var(--recall-danger);
   --color-recall-danger-foreground: var(--recall-danger-foreground);
+  --color-recall-dangerForeground: var(--recall-danger-foreground);
+  --color-recall-darkGreen: var(--recall-dark-green);
+  --color-recall-coral: var(--recall-coral);
+  --color-recall-violet: var(--recall-violet);
+  --color-recall-amber: var(--recall-amber);
+  --spacing-recall-xs: var(--recall-spacing-xs);
+  --spacing-recall-sm: var(--recall-spacing-sm);
+  --spacing-recall-md: var(--recall-spacing-md);
+  --spacing-recall-lg: var(--recall-spacing-lg);
+  --spacing-recall-xl: var(--recall-spacing-xl);
+  --radius-recall-card: var(--recall-radius-card);
+  --radius-recall-control: var(--recall-radius-control);
+  --radius-recall-pill: var(--recall-radius-pill);
 }

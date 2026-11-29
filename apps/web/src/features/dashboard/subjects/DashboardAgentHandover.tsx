@@ -34,7 +34,7 @@ export function DashboardAgentHandover({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="secondary" size="sm">
-          Use external AI
+          Copy to external AI
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">

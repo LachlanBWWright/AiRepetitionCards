@@ -1,0 +1,118 @@
+[
+  {
+    "storyId": "screens-native-ai-tutor--proposal-approval",
+    "title": "Screens/Native AI Tutor",
+    "name": "Tutor · proposal approval (native)",
+    "file": "native-tutor-proposal-approval.png",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contentWidth": 390,
+    "contentHeight": 844,
+    "horizontalOverflow": false,
+    "errors": [
+      "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"native-tutor-panel\"]').getByText('Proposed card · approval required', { exact: true }) to be visible\u001b[22m\n"
+    ]
+  },
+  {
+    "storyId": "screens-native-ai-tutor--proposal-approval",
+    "title": "Screens/Native AI Tutor",
+    "name": "Tutor · proposal approval (native)",
+    "file": "native-tutor-proposal-approval-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": [
+      "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"native-tutor-panel\"]').getByText('Proposed card · approval required', { exact: true }) to be visible\u001b[22m\n"
+    ]
+  },
+  {
+    "storyId": "review-study-layout--long-answer",
+    "title": "Review/Study layout",
+    "name": "Long Answer",
+    "file": "review-study-layout--long-answer.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--long-answer",
+    "title": "Review/Study layout",
+    "name": "Long Answer",
+    "file": "review-study-layout--long-answer-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1105,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--native",
+    "title": "Review/Study layout",
+    "name": "Native",
+    "file": "review-study-layout--native.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--native",
+    "title": "Review/Study layout",
+    "name": "Native",
+    "file": "review-study-layout--native-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-account--local-only",
+    "title": "Screens/Native Account",
+    "name": "Account · local only (native)",
+    "file": "screens-native-account--local-only.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-account--local-only",
+    "title": "Screens/Native Account",
+    "name": "Account · local only (native)",
+    "file": "screens-native-account--local-only-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  }
+]

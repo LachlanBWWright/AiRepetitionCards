@@ -7,13 +7,20 @@ export function NativeButtonText({
   children,
   variant = "default",
   detail = false,
+  numberOfLines,
 }: {
   readonly children: ReactNode;
   readonly variant?: NativeButtonVariant;
   readonly detail?: boolean;
+  readonly numberOfLines?: number;
 }) {
   const color = variant === "secondary" || variant === "ghost" ? "text-recall-ink" : "text-white";
   return (
-    <Text className={`${color} ${detail ? "text-xs" : "text-sm font-semibold"}`}>{children}</Text>
+    <Text
+      numberOfLines={numberOfLines}
+      className={`${color} ${detail ? "text-xs" : "text-sm font-semibold"}`}
+    >
+      {children}
+    </Text>
   );
 }

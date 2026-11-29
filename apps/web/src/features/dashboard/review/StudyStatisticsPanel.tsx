@@ -82,12 +82,12 @@ export function StudyStatisticsPanel({
         <p className="text-2xl font-semibold tabular-nums">
           {stats.trueRetention === null
             ? "No attempts yet"
-            : `${(stats.trueRetention * 100).toFixed(0)}%`}
+            : `${stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} of ${stats.retentionAttempts} recalled`}
         </p>
         <p className="text-sm text-muted-foreground">
-          {stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} successful recalls
-          from {stats.retentionAttempts} first daily attempts. Again counts as a miss; Hard, Good
-          and Easy count as successful recalls.
+          {stats.trueRetention === null
+            ? "Recall success appears after your first eligible review."
+            : `${(stats.trueRetention * 100).toFixed(0)}% across first daily attempts. Hard, Good and Easy count as successful recalls.`}
         </p>
       </section>
       <section className="flex flex-col gap-2" aria-label="Upcoming review forecast">

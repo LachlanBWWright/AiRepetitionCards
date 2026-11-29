@@ -1,0 +1,92 @@
+[
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 390,
+    "buttons": [
+      "default",
+      "outline",
+      "link",
+      "ghost",
+      "destructive",
+      "outline",
+      "default",
+      "outline",
+      "outline",
+      "outline",
+      "ghost",
+      "outline",
+      "default"
+    ],
+    "errors": []
+  },
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 1440,
+    "buttons": [
+      "default",
+      "outline",
+      "link",
+      "ghost",
+      "destructive",
+      "outline",
+      "default",
+      "outline",
+      "outline",
+      "outline",
+      "ghost",
+      "outline",
+      "default"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-card-library--duplicate-cards",
+    "width": 390,
+    "buttons": [
+      "outline",
+      "outline"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-card-library--duplicate-cards",
+    "width": 1440,
+    "buttons": [
+      "outline",
+      "outline"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 390,
+    "buttons": [
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "default",
+      "default",
+      "ghost"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 1440,
+    "buttons": [
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "outline",
+      "default",
+      "default",
+      "ghost"
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "screens-recall-dashboard--tutor-conversation",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nSubjects\nCell biology\nTutor\nWhat would you like to understand?\nTutor message",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--tutor-conversation",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nSubjects\nCell biology\nTutor\nWhat would you like to understand?\nTutor message",
+    "errors": []
+  }
+]

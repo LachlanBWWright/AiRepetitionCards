@@ -1,0 +1,26 @@
+[
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 390,
+    "errors": [],
+    "scrollWidth": 390
+  },
+  {
+    "id": "tutor-context-usage--measured",
+    "width": 390,
+    "errors": [],
+    "scrollWidth": 390
+  },
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 1440,
+    "errors": [],
+    "scrollWidth": 1440
+  },
+  {
+    "id": "tutor-context-usage--measured",
+    "width": 1440,
+    "errors": [],
+    "scrollWidth": 1440
+  }
+]

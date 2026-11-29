@@ -1,9 +1,15 @@
+import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
 import { DatabaseSync } from "node:sqlite";
 import { Effect } from "effect";
-import { createStudySearchIndex, searchStudyCards, recordReview } from "@recall/application";
-import { createAssessmentId, createReviewEventId } from "@recall/domain";
-import { workspace, card, now } from "../tests/review/advanced/fixtures";
+import {
+  createStudySearchIndex,
+  searchStudyCards,
+  recordReview,
+  studyQueue,
+} from "@recall/application";
+import { createAssessmentId, createReviewEventId, type Workspace } from "@recall/domain";
+import { workspace, card, day, now } from "../tests/review/advanced/fixtures";
 import {
   readDesktopWorkspaceSnapshot,
   writeDesktopWorkspaceSnapshot,
@@ -67,5 +73,46 @@ results.updatedChunks = Number(
 );
 measure("backupRead", () => readDesktopWorkspaceSnapshot(database));
 measure("backupEncode", () => new TextEncoder().encode(edited));
+// Measure the production queue and save path over a session, including storage failures.
+const sessionSize = 100;
+let session: Workspace = {
+  ...collection,
+  schedulerSettings: {
+    requestRetention: 0.9,
+    pauseNewWhenOverdue: false,
+    dailyNewLimit: sessionSize,
+  },
+};
+const answerTimes = [];
+for (let step = 0; step < sessionSize; step += 1) {
+  const started = performance.now();
+  const at = now + step * 1_000;
+  const area = session.areas[0];
+  assert.ok(area);
+  const next = studyQueue(session, area, at, day).cards[0];
+  assert.ok(next);
+  session = Effect.runSync(
+    recordReview({
+      workspace: session,
+      areaId: area.id,
+      cardId: next.id,
+      eventId: createReviewEventId(`benchmark-session-${String(step)}`),
+      ratedAt: new Date(at).toISOString(),
+      rating: "good",
+      studyDay: day,
+    }),
+  ).workspace;
+  assert.equal(writeDesktopWorkspaceSnapshot(database, JSON.stringify(session)), true);
+  answerTimes.push(performance.now() - started);
+}
+assert.equal(session.reviewEvents?.length, sessionSize);
+assert.equal(readDesktopWorkspaceSnapshot(database), JSON.stringify(session));
+const sorted = [...answerTimes].sort((left, right) => left - right);
+const percentile = (fraction: number) => sorted[Math.ceil(sessionSize * fraction) - 1] ?? 0;
+results.sessionAnswers = sessionSize;
+results.sessionTotalMs = answerTimes.reduce((sum, elapsed) => sum + elapsed, 0);
+results.sessionP50Ms = percentile(0.5);
+results.sessionP95Ms = percentile(0.95);
+results.sessionMaxMs = percentile(1);
 process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);
 database.close();

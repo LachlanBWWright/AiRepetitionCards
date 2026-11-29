@@ -100,6 +100,9 @@ const hasPermission = (permissions: Notifications.NotificationPermissionsStatus)
       permissions.ios?.status === IosAuthorizationStatus.PROVISIONAL ||
       permissions.ios?.status === IosAuthorizationStatus.EPHEMERAL
     : permissions.granted;
+export const nativeReminderPermissionBlocked = vendor(getPermissionsAsync).pipe(
+  Effect.map((permissions) => !hasPermission(permissions) && !permissions.canAskAgain),
+);
 const channel = Effect.gen(function* () {
   if (Platform.OS === "android") {
     yield* vendor(() =>

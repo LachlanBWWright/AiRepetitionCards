@@ -159,7 +159,7 @@ export function RecallDashboardCardLibrary({ model }: { readonly model: RecallDa
     return validation.valid ? libraryNotes.flush() : Promise.resolve(false);
   }
   return (
-    <div className="flex min-w-0 flex-col gap-6" hidden={!libraryDeckOpen || !area}>
+    <div className="flex min-w-0 flex-col gap-3 sm:gap-6" hidden={!libraryDeckOpen || !area}>
       {area && (
         <LearningActivitiesPanel
           key={`activities:${notesScope}:${area.id}`}

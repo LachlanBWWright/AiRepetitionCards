@@ -27,10 +27,10 @@ export function RecallSubjectHeader({ model }: { readonly model: RecallDashboard
       className={
         chat
           ? "flex w-full shrink-0 items-center justify-between gap-4 border-b px-4 py-3 sm:px-6"
-          : "mx-auto flex w-full max-w-[1080px] flex-wrap items-start justify-between gap-4 px-4 pt-5 sm:px-8 sm:pt-8"
+          : "mx-auto flex w-full max-w-[1080px] flex-wrap items-center justify-between gap-2 px-4 pt-3 sm:gap-4 sm:px-8 sm:pt-8"
       }
     >
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-1 sm:gap-2">
         <SubjectHomeLink
           onNavigate={() => {
             model.setActiveView(DashboardView.Today);
@@ -66,8 +66,7 @@ export function RecallSubjectHeader({ model }: { readonly model: RecallDashboard
         <SelectContent>
           {modes.map((value) => (
             <SelectItem key={value} value={value}>
-              {value[0]?.toUpperCase()}
-              {value.slice(1)}
+              {value === "improve" ? "Improve cards" : value[0]?.toUpperCase() + value.slice(1)}
             </SelectItem>
           ))}
         </SelectContent>

@@ -1,5 +1,5 @@
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@recall/ui-web/components/tabs";
 import { CardBrowserDialog } from "../review/CardBrowserDialog";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@recall/ui-web/components/tabs";
 import { RecallDashboardCardLibrary } from "../library/RecallDashboardCardLibrary";
 import { RecallDashboardReviewHistory } from "../review/RecallDashboardReviewHistory";
 import { summarizeDashboardReviews } from "../review/RecallDashboardReviewSummary";
@@ -18,18 +18,18 @@ export function RecallSubjectOverview({ model }: { readonly model: RecallDashboa
   );
   return (
     <div
-      className="mx-auto w-full max-w-[1080px] px-4 pb-12 pt-6 sm:px-8"
+      className="mx-auto w-full max-w-[1080px] px-4 pb-12 pt-3 sm:px-8 sm:pt-6"
       inert={model.reviewSaving || model.reviewSaveFailed}
     >
       <Tabs
-        className="flex min-w-0 flex-col gap-6"
+        className="flex min-w-0 flex-col gap-3 sm:gap-6"
         value={model.subjectSection}
         onValueChange={(value) => {
           if (value === "cards" || value === "materials" || value === "progress")
             model.setSubjectSection(value);
         }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b">
           <TabsList
             className="h-auto w-auto justify-start gap-4 rounded-none bg-transparent p-0"
             aria-label="Subject overview"
@@ -38,7 +38,7 @@ export function RecallSubjectOverview({ model }: { readonly model: RecallDashboa
               <TabsTrigger
                 key={section}
                 value={section}
-                className="flex-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 pb-3 pt-1 text-sm shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+                className="flex-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 pb-2 pt-1 text-sm shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none"
               >
                 {section === "cards" ? "Cards" : section === "materials" ? "Materials" : "Progress"}
               </TabsTrigger>

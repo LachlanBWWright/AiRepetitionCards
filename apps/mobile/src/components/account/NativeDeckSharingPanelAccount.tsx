@@ -39,15 +39,15 @@ function NativeDeckSharingUpdateRow({
         {new Date(update.createdAt).toLocaleDateString()}
       </Text>
       <NativeButton
-        label="Review exact public version"
+        label="Review update"
         variant="default"
         disabled={busy}
         onPress={() => onReviewVersion?.(update.latestVersionId)}
       />
       {!update.seen ? (
         <NativeButton
-          label="Mark as reviewed"
-          variant="default"
+          label="Mark as read"
+          variant="secondary"
           disabled={busy}
           onPress={() => onMarkUpdateRead?.(update.areaId, update.latestVersionId)}
         />

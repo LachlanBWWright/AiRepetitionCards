@@ -1,0 +1,398 @@
+[
+  {
+    "id": "screens-recall-dashboard--today-desktop",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBr",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--today-desktop",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1006,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1210,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials\nProgress\nCard library\nLearning activities\nAdd card\nSearch cards\nLearning objective\nAll",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--add-card-with-media",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1006,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--insights",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1893,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nWorkspace insights\nReview settings\nAll subjects\nLast 30 days\nReview activity\n\nPeak: 12 · Total: 12\n\n2026-09-04\n2026-10-03\nView values\nRecall success\n\n100%\n\n2 successful recalls",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--add-card-with-media",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBr",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--insights",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1530,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nWorkspace insights\nReview settings\nAll subjects\nLast 30 days\nReview activity\n\nPeak: 12 · ",
+    "errors": []
+  },
+  {
+    "id": "knowledge-review-settings--default-retention",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 3343,
+    "error": false,
+    "text": "Review settings\nTarget retention\n\nHigher targets mean more frequent reviews. Start at 90%.\n\nTarget retention: 90%\nExact target (%)\n70% · fewer reviews\n97% · more reviews\n\nApplies after each card’s nex",
+    "errors": []
+  },
+  {
+    "id": "knowledge-review-settings--default-retention",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 2873,
+    "error": false,
+    "text": "Review settings\nTarget retention\n\nHigher targets mean more frequent reviews. Start at 90%.\n\nTarget retention: 90%\nExact target (%)\n70% · fewer reviews\n97% · more reviews\n\nApplies after each card’s nex",
+    "errors": []
+  },
+  {
+    "id": "knowledge-deck-settings--complete",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1239,
+    "error": false,
+    "text": "Cell biology settings\nDetails\nDescription\nLanguage\nTags\n\nSeparate tags with commas.\n\nLicense\nAttribution\nAI instructions\nLearning objectives\nAdd objective\nObjective 1\nRemove objective\nTitle\nDescriptio",
+    "errors": []
+  },
+  {
+    "id": "knowledge-deck-settings--complete",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1055,
+    "error": false,
+    "text": "Cell biology settings\nDetails\nDescription\nLanguage\nTags\n\nSeparate tags with commas.\n\nLicense\nAttribution\nAI instructions\nLearning objectives\nAdd objective\nObjective 1\nRemove objective\nTitle\nDescriptio",
+    "errors": []
+  },
+  {
+    "id": "screens-ai-budget-settings--usage",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Settings\nAI usage limits\n\nRequest limits for this account on this device. Leave blank for unlimited.\n\nRefresh usage\n\n12 requests today · 38 this week\n\nUsage details and reset times\nDaily requests\nWeek",
+    "errors": []
+  },
+  {
+    "id": "screens-ai-budget-settings--usage",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Settings\nAI usage limits\n\nRequest limits for this account on this device. Leave blank for unlimited.\n\nRefresh usage\n\n12 requests today · 38 this week\n\nUsage details and reset times\nDaily requests\nWeek",
+    "errors": []
+  },
+  {
+    "id": "screens-daily-study-reminders--browser-enabled",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Device settings\nDaily reminder\n\nRequires this page to stay open.\n\nEnable daily reminder\nReminder time\nNotification permissions\nSave reminder",
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in Ch",
+    "errors": []
+  },
+  {
+    "id": "screens-daily-study-reminders--browser-enabled",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Device settings\nDaily reminder\n\nRequires this page to stay open.\n\nEnable daily reminder\nReminder time\nNotification permissions\nSave reminder",
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in Ch",
+    "errors": []
+  },
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Workspace backup\n\nSave a copy of your workspace or restore an existing backup.\n\nSave a backup\n\nDownload all decks, schedules, review history and attachments.\n\nSave workspace backup\nRestore a backup\n\nC",
+    "errors": []
+  },
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Workspace backup\n\nSave a copy of your workspace or restore an existing backup.\n\nSave a backup\n\nDownload all decks, schedules, review history and attachments.\n\nSave workspace backup\nRestore a backup\n\nC",
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1382,
+    "error": false,
+    "text": "Go programming\nThe question appears to ask for multiple tasks. Ask one question per card, or make the required list length explicit.\nA short question refers to context that may be absent during review",
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1070,
+    "error": false,
+    "text": "Go programming\nThe question appears to ask for multiple tasks. Ask one question per card, or make the required list length explicit.\nA short question refers to context that may be absent during review",
+    "errors": []
+  },
+  {
+    "id": "screens-study-materials--coverage-plan",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 4126,
+    "error": false,
+    "text": "Tutor\n\nGo programming\n\nPractice\nMaterials\nSuggestions\nStudy materials\n\nPaste your notes or import a document to create source-backed cards.\n\nMaterial name\nPaste study text\nSave pasted material\nImport ",
+    "errors": []
+  },
+  {
+    "id": "screens-study-materials--coverage-plan",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 3450,
+    "error": false,
+    "text": "Tutor\n\nGo programming\n\nPractice\nMaterials\nSuggestions\nStudy materials\n\nPaste your notes or import a document to create source-backed cards.\n\nMaterial name\nPaste study text\nSave pasted material\nImport ",
+    "errors": []
+  },
+  {
+    "id": "knowledge-shared-note-authoring--web",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Create from a note\nNote type\nBasic\nFront\nBack\nAttach image or audio\nUp to 20 MB per file\nTags\nPreview cards\nCustomize fields and templates\n\nFill the fields required to generate at least one complete c",
+    "errors": []
+  },
+  {
+    "id": "knowledge-shared-note-authoring--web",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1003,
+    "error": false,
+    "text": "Create from a note\nNote type\nBasic\nFront\nBack\nAttach image or audio\nUp to 20 MB per file\nTags\nPreview cards\nCustomize fields and templates\n\nFill the fields required to generate at least one complete c",
+    "errors": []
+  },
+  {
+    "id": "authoring-review-presentation-settings--phone-long-labels",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 2058,
+    "error": false,
+    "text": "Review presentation settings\n\nEdit appearance, typed answers, and speech for both card sides.\n\nAppearance, answer and pronunciation\nCard appearance\nCustomize card appearance\nLayout preset\nChoose a pre",
+    "errors": []
+  },
+  {
+    "id": "authoring-review-presentation-settings--phone-long-labels",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1770,
+    "error": false,
+    "text": "Review presentation settings\n\nEdit appearance, typed answers, and speech for both card sides.\n\nAppearance, answer and pronunciation\nCard appearance\nCustomize card appearance\nLayout preset\nChoose a pre",
+    "errors": []
+  },
+  {
+    "id": "deck-transfer-portable-deck--validated-import-preview",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Portable deck file\n\nMove one deck with its definitions and media. Private study data is excluded unless you choose it.\n\nInclude private history for current cards, saved schedules, activity attempts an",
+    "errors": []
+  },
+  {
+    "id": "deck-transfer-portable-deck--validated-import-preview",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Portable deck file\n\nMove one deck with its definitions and media. Private study data is excluded unless you choose it.\n\nInclude private history for current cards, saved schedules, activity attempts an",
+    "errors": []
+  },
+  {
+    "id": "screens-anki-import--review-import",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Clear device data\n\nImport Anki deck\n×\n\nBring your decks\n\nImport an Anki deck\n\nReview this preview before adding anything to your workspace. Imported review history is retained. Supported legacy due da",
+    "errors": []
+  },
+  {
+    "id": "screens-anki-import--review-import",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Clear device data\n\nImport Anki deck\n×\n\nBring your decks\n\nImport an Anki deck\n\nReview this preview before adding anything to your workspace. Imported review history is retained. Supported legacy due da",
+    "errors": []
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1032,
+    "error": false,
+    "text": "All shared decks\nAll shared decks\nMy published decks\nSearch\nLanguage\nTopic\nDifficulty\nAny difficulty\nAny difficulty\nBeginner\nIntermediate\nAdvanced\nActivity\nAny activity\nAny activity\nRecall\nCloze\nCode ",
+    "errors": []
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "All shared decks\nAll shared decks\nMy published decks\nSearch\nLanguage\nTopic\nDifficulty\nAny difficulty\nAny difficulty\nBeginner\nIntermediate\nAdvanced\nActivity\nAny activity\nAny activity\nRecall\nCloze\nCode ",
+    "errors": []
+  },
+  {
+    "id": "features-image-occlusion--editor-and-review",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1799,
+    "error": false,
+    "text": "Image occlusion\n\nEach mask creates a card. Give masks the same group name to ask them together. Coordinates run from 0 to 1 across the full image.\n\nImage 1\nHide all, guess one\n\nDrag over the image to ",
+    "errors": []
+  },
+  {
+    "id": "features-image-occlusion--editor-and-review",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 2253,
+    "error": false,
+    "text": "Image occlusion\n\nEach mask creates a card. Give masks the same group name to ask them together. Coordinates run from 0 to 1 across the full image.\n\nImage 1\nHide all, guess one\n\nDrag over the image to ",
+    "errors": []
+  },
+  {
+    "id": "learning-activities-interactive-games--ordering-authoring",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Write 2–20 items in their correct order. Learners see a shuffled list and can move items with buttons.\n\nPrompts and item text support rich formatting, inline code and math such as $x^2$.\n\nPrompt\n\nProm",
+    "errors": []
+  },
+  {
+    "id": "workspace-search--across-everything",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Search\n\n6 results\n\nResults\nCell biology\nSource passage\nCell membrane lecture notes · Passive transport\nThe cell membrane is selectively permeable. Osmosis moves water across a membrane down its water ",
+    "errors": []
+  },
+  {
+    "id": "learning-activities-interactive-games--ordering-authoring",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Write 2–20 items in their correct order. Learners see a shuffled list and can move items with buttons.\n\nPrompts and item text support rich formatting, inline code and math such as $x^2$.\n\nPrompt\n\nProm",
+    "errors": []
+  },
+  {
+    "id": "workspace-search--across-everything",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Search\n\n6 results\n\nResults\nCell biology\nSource passage\nCell membrane lecture notes · Passive transport\nThe cell membrane is selectively permeable. Osmosis moves water across a membrane down its water ",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--today-desktop",
+    "width": 320,
+    "scrollWidth": 320,
+    "height": 1046,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject",
+    "errors": []
+  },
+  {
+    "id": "screens-daily-study-reminders--browser-enabled",
+    "width": 320,
+    "scrollWidth": 320,
+    "height": 1000,
+    "error": false,
+    "text": "Device settings\nDaily reminder\n\nRequires this page to stay open.\n\nEnable daily reminder\nReminder time\nNotification permissions\nSave reminder",
+    "errors": []
+  },
+  {
+    "id": "knowledge-review-settings--default-retention",
+    "width": 320,
+    "scrollWidth": 320,
+    "height": 3575,
+    "error": false,
+    "text": "Review settings\nTarget retention\n\nHigher targets mean more frequent reviews. Start at 90%.\n\nTarget retention: 90%\nExact target (%)\n70% · fewer reviews\n97% · more reviews\n\nApplies after each card’s nex",
+    "errors": []
+  },
+  {
+    "id": "authoring-review-presentation-settings--phone-long-labels",
+    "width": 320,
+    "scrollWidth": 320,
+    "height": 2126,
+    "error": false,
+    "text": "Review presentation settings\n\nEdit appearance, typed answers, and speech for both card sides.\n\nAppearance, answer and pronunciation\nCard appearance\nCustomize card appearance\nLayout preset\nChoose a pre",
+    "errors": []
+  }
+]

@@ -1,8 +1,11 @@
+import { subjectTutorStarters } from "@recall/application";
+import { NativeButton } from "@recall/ui-native";
+import { NativeAppTab } from "../../navigation";
 import { AppAgentHandover } from "./AppAgentHandover";
 import { useMemo } from "react";
 import { useSubjectTutor } from "@recall/react";
 import { createNativeTutorConversationStore } from "../../storage/ai/native-tutor-conversation-store";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import { NativeChatRoom } from "../../components/tutor/chat/NativeChatRoom";
 import type { KnowledgeArea } from "@recall/domain";
 import type { AppModel } from "../useAppController";
@@ -46,7 +49,34 @@ export function AppSubjectTutor({
       busy={busy}
       disabled={!model.tutorApi || model.reviewPending || chat.loading}
       maxLength={2000}
-      pendingMessage={busy ? question : undefined}
+      pendingMessage={chat.submittedTurn ?? undefined}
+      failedTurn={chat.failedTurn}
+      onRetry={chat.retry}
+      setupAction={
+        !model.tutorApi && (
+          <NativeButton
+            label="AI settings"
+            variant="secondary"
+            onPress={() => model.setActiveTab(NativeAppTab.Account)}
+          />
+        )
+      }
+      starterActions={
+        model.tutorApi &&
+        !chat.loading &&
+        !question.trim() && (
+          <View className="flex-row flex-wrap justify-center gap-2">
+            {subjectTutorStarters.map(({ label, prompt }) => (
+              <NativeButton
+                key={label}
+                label={label}
+                variant="secondary"
+                onPress={() => setQuestion(prompt)}
+              />
+            ))}
+          </View>
+        )
+      }
       afterMessages={
         <>
           {!model.tutorApi && (

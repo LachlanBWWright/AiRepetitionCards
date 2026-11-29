@@ -63,3 +63,33 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
+
+function RetryConversation() {
+  const [mockApi] = useState(() => {
+    let attempts = 0;
+    return {
+      ...api,
+      request: (input: Parameters<typeof api.request>[0]) =>
+        Effect.sleep("250 millis").pipe(
+          Effect.flatMap(() => {
+            attempts += 1;
+            return attempts === 1
+              ? Effect.fail({ _tag: "TutorApiFailure", reason: "invalid-response" } as const)
+              : api.request(input);
+          }),
+        ),
+    };
+  });
+  return (
+    <main className="flex h-dvh min-h-0 flex-col">
+      <RecallSubjectTutor
+        area={area}
+        conversationScope="storybook:retry"
+        api={mockApi}
+        disabled={false}
+      />
+    </main>
+  );
+}
+
+export const RetryReply: Story = { render: () => <RetryConversation /> };

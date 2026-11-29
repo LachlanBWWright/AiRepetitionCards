@@ -13,6 +13,8 @@ type Props = {
   readonly maxLength?: number;
   readonly showPreview?: boolean;
   readonly autoFocus?: boolean;
+  readonly onFocus?: () => void;
+  readonly showFormatting?: boolean;
 };
 export function NativeRichTextEditor({
   label,
@@ -23,6 +25,8 @@ export function NativeRichTextEditor({
   maxLength = 20000,
   showPreview = true,
   autoFocus = false,
+  onFocus,
+  showFormatting = true,
 }: Props) {
   const editor = useRef<TextInput>(null);
   const [selection, setSelection] = useState<RichSelection>({
@@ -52,6 +56,7 @@ export function NativeRichTextEditor({
         multiline
         maxLength={maxLength}
         autoFocus={autoFocus}
+        onFocus={onFocus}
         selection={replacementSelection}
         onSelectionChange={(event) => {
           setSelection(event.nativeEvent.selection);
@@ -60,16 +65,18 @@ export function NativeRichTextEditor({
         className="min-h-[90px] border border-recall-line rounded-[9px] p-[10px] text-base text-recall-ink bg-recall-surface"
         style={{ textAlignVertical: "top" }}
       />
-      <NativeRichFormattingToolbar
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-        media={media}
-        showPreview={showPreview}
-        maxLength={maxLength}
-        selection={selection}
-        onEdit={apply}
-      />
+      {showFormatting && (
+        <NativeRichFormattingToolbar
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          media={media}
+          showPreview={showPreview}
+          maxLength={maxLength}
+          selection={selection}
+          onEdit={apply}
+        />
+      )}
     </View>
   );
 }

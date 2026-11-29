@@ -75,19 +75,25 @@ export function studyQueue(workspace: Workspace, area: LearningArea, now: number
       return Math.max(0, budget.newLimitFor(id) - used);
     });
   const newAllowance = Math.min(globalAllowance, ...scopeAllowances);
-  const reviewedCards = new Set(
-    events.filter((event) => placement.areaId(event) === area.id).map((event) => event.cardId),
-  );
-  const reviewedIdentities = new Set(events.map((event) => placement.key(event)));
+  const reviewedByArea = new Map<string, Set<string>>();
+  for (const event of events) {
+    const deckId = placement.areaId(event);
+    const reviewed = reviewedByArea.get(deckId) ?? new Set<string>();
+    reviewed.add(event.cardId);
+    reviewedByArea.set(deckId, reviewed);
+  }
+  const reviewedCards = reviewedByArea.get(area.id);
   const noteKeys = siblingNoteKeys(workspace);
-  const reviewedSiblings = new Set(
-    workspace.areas.flatMap((deck) =>
-      deck.cards
-        .filter((card) => reviewedIdentities.has(JSON.stringify([deck.id, card.id])))
-        .map((card) => siblingKey(card, deck.id, noteKeys))
-        .filter((key) => key !== undefined),
-    ),
-  );
+  const reviewedSiblings = new Set<string>();
+  for (const deck of workspace.areas) {
+    const reviewed = reviewedByArea.get(deck.id);
+    if (!reviewed) continue;
+    for (const card of deck.cards) {
+      if (!reviewed.has(card.id)) continue;
+      const key = siblingKey(card, deck.id, noteKeys);
+      if (key !== undefined) reviewedSiblings.add(key);
+    }
+  }
   const due = area.cards.filter(
     (card) => Date.parse(card.schedule.due) <= now && !studyCardStatus(workspace, card).suspended,
   );
@@ -101,7 +107,8 @@ export function studyQueue(workspace: Workspace, area: LearningArea, now: number
           : settings.buryLearningSiblings;
     return (
       (bury ?? settings.burySiblings ?? true) &&
-      !reviewedCards.has(card.id) &&
+      !reviewedCards?.has(card.id) &&
+      reviewedSiblings.size > 0 &&
       reviewedSiblings.has(siblingKey(card, area.id, noteKeys) ?? "")
     );
   };
@@ -223,6 +230,6 @@ export function studyQueue(workspace: Workspace, area: LearningArea, now: number
     introducedToday,
     newAllowance,
     pauseNew,
-    leeches: area.cards.filter((card) => studyCardStatus(workspace, card, area.id).leech),
+    leeches: area.cards.filter((card) => card.schedule.lapses >= (settings.leechThreshold ?? 8)),
   } as const;
 }

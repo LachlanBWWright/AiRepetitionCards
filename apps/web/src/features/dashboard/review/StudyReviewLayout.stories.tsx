@@ -1,4 +1,6 @@
-import { NativeTodayScreenReviewCard } from "../../../../../mobile/src/components/review/NativeTodayScreenReviewCard";
+import { NativeAppShell } from "../../../../../mobile/src/components/NativeAppShell";
+import { NativeAppTab } from "../../../../../mobile/src/navigation";
+import { NativeTodayScreen } from "../../../../../mobile/src/components/review/NativeTodayScreen";
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Effect } from "effect";
@@ -31,7 +33,11 @@ const mediaStore: MediaStore = {
   delete: () => Effect.void,
   list: Effect.succeed([]),
 };
-function ReviewLayout() {
+const extendedCard = {
+  ...card,
+  back: `${card.back}\n\n${card.back}\n\n${card.back}\n\nFinally, verify that walking the list visits each node exactly once.`,
+};
+function ReviewLayout({ long = false }: { readonly long?: boolean }) {
   const [revealed, setRevealed] = useState(true);
   const [rating, setRating] = useState("");
   return (
@@ -58,7 +64,7 @@ function ReviewLayout() {
           />
           <ReviewCard
             area={area}
-            card={card}
+            card={long ? extendedCard : card}
             session={summarizeStudySession(area, [], now.getTime())}
             now={now}
             showAnswer={revealed}
@@ -71,7 +77,11 @@ function ReviewLayout() {
             onEdit={() => undefined}
             onDelete={() => undefined}
             keyboardActive
-            helpAction={<Button variant="secondary">Help with this card</Button>}
+            helpAction={
+              <Button size="sm" variant="secondary">
+                Help with this card
+              </Button>
+            }
           />
           {rating && <p role="status">Selected rating: {rating}</p>}
         </div>
@@ -87,21 +97,36 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const LongAnswer: Story = {};
+export const VeryLongAnswer: Story = { args: { long: true } };
 
 function NativeReviewLayout() {
   const [rating, setRating] = useState("");
   return (
-    <div className="mx-auto max-w-md p-4">
-      <NativeTodayScreenReviewCard
-        card={card}
-        flagged={false}
-        showAnswer
-        reviewPending={false}
-        mediaUris={{}}
-        reviewDelays={{ again: "1 min", hard: "6 min", good: "10 min", easy: "8 days" }}
-        ratingColors={{ again: "", hard: "", good: "", easy: "" }}
-        onReview={setRating}
-        onShowAnswer={() => undefined}
+    <div className="mx-auto flex h-dvh max-w-3xl flex-col">
+      <NativeAppShell
+        initialTab={NativeAppTab.Library}
+        today={null}
+        tutor={null}
+        sharing={null}
+        account={null}
+        library={
+          <NativeTodayScreen
+            embedded
+            ready
+            workspace={{ ...workspace, areas: [{ ...area, cards: [extendedCard] }] }}
+            activeAreaId={area.id}
+            now={now.getTime()}
+            message={null}
+            showAnswer
+            canReset={false}
+            onSelectArea={() => undefined}
+            onHideAnswer={() => undefined}
+            onShowAnswer={() => undefined}
+            onReview={setRating}
+            onReset={() => undefined}
+            onImportAnki={() => undefined}
+          />
+        }
       />
       {rating && <p role="status">Selected rating: {rating}</p>}
     </div>

@@ -12,6 +12,10 @@ export type ChatMessage = {
 };
 export type ChatRoomProps = {
   readonly tools?: ReactNode;
+  readonly starterActions?: ReactNode;
+  readonly setupAction?: ReactNode;
+  readonly failedTurn?: { readonly text: string; readonly error: string } | null;
+  readonly onRetry?: (() => void) | undefined;
   readonly label: string;
   readonly inputId: string;
   readonly greeting: string;
@@ -40,13 +44,17 @@ export function ChatRoom(props: ChatRoomProps) {
   useEffect(() => {
     const element = scroll.current;
     if (element && follow.current) element.scrollTop = element.scrollHeight;
-  }, [props.messages.length, props.busy, props.afterMessages]);
-  const empty = props.messages.length === 0 && !props.pendingMessage;
+  }, [props.messages.length, props.busy, props.failedTurn, props.afterMessages]);
+  const empty = props.messages.length === 0 && !props.pendingMessage && !props.failedTurn;
   function send() {
     if (!props.disabled && !props.busy && props.value.trim()) {
       follow.current = true;
       props.onSend();
     }
+  }
+  function retry() {
+    follow.current = true;
+    props.onRetry?.();
   }
   return (
     <section className="flex min-h-0 flex-1 flex-col" aria-label={props.label}>
@@ -80,9 +88,17 @@ export function ChatRoom(props: ChatRoomProps) {
               message={{ id: "pending", role: "learner", content: props.pendingMessage }}
             />
           )}
+          {empty && props.starterActions}
+          {props.failedTurn && (
+            <FailedTurn
+              turn={props.failedTurn}
+              disabled={props.disabled || props.busy}
+              onRetry={props.onRetry ? retry : undefined}
+            />
+          )}
           {props.busy && (
             <p role="status" className="text-sm text-muted-foreground">
-              Thinking…
+              Waiting for a reply…
             </p>
           )}
           {props.afterMessages}
@@ -95,6 +111,7 @@ export function ChatRoom(props: ChatRoomProps) {
           send();
         }}
       >
+        {props.setupAction && <div className="mb-2">{props.setupAction}</div>}
         <div className="rounded-2xl border border-input bg-card p-2 shadow-sm focus-within:border-ring focus-within:ring-1 focus-within:ring-ring">
           <Label className="sr-only" htmlFor={props.inputId}>
             {props.label} message
@@ -139,6 +156,29 @@ export function ChatRoom(props: ChatRoomProps) {
         </div>
       </form>
     </section>
+  );
+}
+function FailedTurn({
+  turn,
+  disabled,
+  onRetry,
+}: {
+  readonly turn: { readonly text: string; readonly error: string };
+  readonly disabled: boolean;
+  readonly onRetry: (() => void) | undefined;
+}) {
+  return (
+    <div className="space-y-2">
+      <ChatMessageBubble message={{ id: "failed", role: "learner", content: turn.text }} />
+      <p role="alert" className="text-sm text-[var(--recall-danger-foreground)]">
+        {turn.error}
+      </p>
+      {onRetry && (
+        <Button size="sm" variant="secondary" disabled={disabled} onClick={onRetry}>
+          Retry message
+        </Button>
+      )}
+    </div>
   );
 }
 function ChatMessageBubble({ message }: { readonly message: ChatMessage }) {

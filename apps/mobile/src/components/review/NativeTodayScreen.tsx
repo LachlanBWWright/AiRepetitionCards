@@ -1,7 +1,11 @@
 import { NativeCollapsibleTrigger, NativeCollapsibleContent } from "@recall/ui-native";
 
 import type { LearningActivitiesProps } from "../../hooks/use-learning-activities";
-import { NativeReviewActivityCard } from "./activities/NativeReviewActivityCard";
+import { NativeReviewRatingBar } from "./NativeReviewRatingBar";
+import {
+  NativeReviewActivityCard,
+  useReviewActivityInteraction,
+} from "./activities/NativeReviewActivityCard";
 import { nativeReviewDelays, nativeReviewRatingColors } from "./native-review-presentation";
 import { NativeReviewCardHelp } from "./assistance/NativeReviewCardHelp";
 import type { MediaTrashPurgeResult } from "@recall/application";
@@ -110,6 +114,16 @@ export function NativeTodayScreen({
   const [toolsOpen, setToolsOpen] = useState(false);
   const [choosingArea, setChoosingArea] = useState(false);
   const [cramAreaId, setCramAreaId] = useState<string | null>(null);
+  const activeArea = workspace
+    ? (studySessionArea(workspace, activeAreaId ?? "", now) ?? workspace.areas[0])
+    : undefined;
+  const queue =
+    workspace && activeArea
+      ? studySessionQueue(workspace, activeAreaId ?? "", activeArea, now)
+      : undefined;
+  const dueCards = queue?.cards ?? [];
+  const card = dueCards[0];
+  const interaction = useReviewActivityInteraction(card?.id);
   if (!ready || !workspace) {
     return (
       <SafeAreaView
@@ -122,12 +136,6 @@ export function NativeTodayScreen({
     );
   }
 
-  const activeArea = studySessionArea(workspace, activeAreaId ?? "", now) ?? workspace.areas[0];
-  const queue = activeArea
-    ? studySessionQueue(workspace, activeAreaId ?? "", activeArea, now)
-    : undefined;
-  const dueCards = queue?.cards ?? [];
-  const card = dueCards[0];
   const session = activeArea ? summarizeStudySession(activeArea, sessionEvents, now, queue) : null;
   const nextDeck = nextStudyArea(workspace, now, activeArea?.id);
   const totalDue = dueCards.length;
@@ -217,14 +225,12 @@ export function NativeTodayScreen({
             </NativeCollapsibleContent>
           </View>
         )}
-        <Text className={"text-recall-muted text-[14px] mb-[8px]"}>
-          {session
-            ? `${String(session.reviewed)} reviewed this session · ${String(session.remaining)} remaining`
-            : `${String(totalDue)} due`}{" "}
-          · {totalReviews} reviewed today
+        <Text className="mb-2 text-sm text-recall-muted" accessibilityLiveRegion="polite">
+          {session && card
+            ? `${session.remaining} remaining`
+            : `${totalDue} due · ${totalReviews} reviewed today`}
         </Text>
-
-        {session && card && (
+        {session && card && !showAnswer && (
           <Text className="text-sm text-recall-muted">
             {session.newCards} new · {session.learningCards} learning ·{" "}
             {session.remaining - session.newCards - session.learningCards} review
@@ -286,6 +292,8 @@ export function NativeTodayScreen({
               </Text>
             )}
             <NativeReviewActivityCard
+              dockRatings
+              interaction={interaction}
               {...(reviewActivities ? { activities: reviewActivities } : {})}
               card={card}
               reviewerSettings={workspace.schedulerSettings?.reviewer}
@@ -375,6 +383,16 @@ export function NativeTodayScreen({
           </View>
         )}
       </ScrollView>
+      {card && showAnswer && !(activeArea && cramAreaId === activeArea.id) && (
+        <View className="w-full max-w-[720px] self-center border-t border-recall-line bg-recall-paper px-4 py-2">
+          <NativeReviewRatingBar
+            reviewDelays={reviewDelays}
+            disabled={reviewPending || repairOpen || interaction.open}
+            saving={reviewPending}
+            onReview={onReview}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }

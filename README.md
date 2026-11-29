@@ -530,6 +530,22 @@ notifications; a signed app is required for reliable macOS delivery. Disabling a
 reminder cancels Recall's schedule, and clearing device data disables reminders.
 No push server, Expo account or service credentials are needed.
 
+On the web and desktop subject pages, Review and Add card sit above the card
+filters. On mobile, the card editor shows formatting for the active field and
+places Save and Cancel before the optional sections. When notification
+permissions are blocked, the daily reminder settings offer a direct link to
+device settings and keep the selected time available for retry.
+
+After revealing a long answer, narrow web and Electron layouts keep review
+ratings within reach. The native reviewer places them below the scrollable card.
+Workspace search puts result filters beside or directly below the query and
+keeps advanced syntax under Search help. Insights show how many attempts went
+into the recall success percentage.
+
+Tutor offers starters for explaining a card or starting a quiz. Improve cards
+helps find gaps and propose edits. When a Tutor reply fails, Retry message
+resends that turn while keeping any newer text in the composer.
+
 ## Storybook and screen captures
 
 The [frontend design review](docs/frontend-design-review.md) records the design

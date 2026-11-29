@@ -34,17 +34,20 @@ const requested = [
 ].flat();
 
 async function waitForScreenState(page, shot) {
-  if (shot.title === "Screens/Native App Shell") {
+  if (
+    shot.title === "Screens/Native App Shell" &&
+    (shot.name === "Navigation · Today (native)" || shot.name === "Empty Home")
+  ) {
+    await page.getByRole("heading", { name: "Your subjects" }).waitFor({ timeout: 20_000 });
+  } else if (shot.title === "Screens/Native App Shell") {
     const tab =
       shot.name.includes("account") || shot.name.includes("Account")
         ? "account"
-        : shot.name.includes("tutor") || shot.name.includes("Tutor")
-          ? "tutor"
-          : shot.name.includes("sharing") || shot.name.includes("Sharing")
-            ? "publishing"
-            : shot.name.includes("Library") || shot.name.includes("attachments")
-              ? "workspace-authoring"
-              : null;
+        : shot.name.includes("sharing") || shot.name.includes("Sharing")
+          ? "publishing"
+          : shot.name.includes("Library") || shot.name.includes("attachments")
+            ? "workspace-authoring"
+            : null;
     const content = tab ? `[data-testid="native-${tab}-panel"]` : '[data-testid="mobile-screen"]';
     await page
       .locator(

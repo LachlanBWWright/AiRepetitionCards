@@ -13,7 +13,24 @@ import {
 } from "@recall/application";
 import { NativeAppTab, type SubjectMode } from "../../navigation";
 import type { AppModel } from "../useAppController";
-export function AppSubjectsHome({ model }: { readonly model: AppModel }) {
+type SubjectsHomeModel = Pick<
+  AppModel,
+  | "workspace"
+  | "now"
+  | "deepPracticeRecommendations"
+  | "reviewPending"
+  | "startStudy"
+  | "setActiveAreaId"
+  | "setSubjectMode"
+  | "setActiveTab"
+  | "setSubjectSection"
+  | "setCreateSubjectRequest"
+  | "message"
+  | "setReviewAll"
+  | "setShowImportChoices"
+>;
+
+export function AppSubjectsHome({ model }: { readonly model: SubjectsHomeModel }) {
   const [sort, setSort] = useState<SubjectSort>("daily");
   const [search, setSearch] = useState("");
   const [showActions, setShowActions] = useState(false);

@@ -1,3 +1,4 @@
+import { Button } from "@recall/ui-web";
 import { DashboardAgentHandover } from "./DashboardAgentHandover";
 import type { ComponentProps, ReactNode } from "react";
 import type { KnowledgeArea } from "@recall/domain";
@@ -31,6 +32,19 @@ function SubjectAIContent({
   readonly connectionPrompt: ReactNode;
   readonly api: NonNullable<ComponentProps<typeof KnowledgeNotebookPanel>["api"]>;
 }) {
+  const setupAction = unavailableReason && (
+    <Button
+      type="button"
+      variant="secondary"
+      size="sm"
+      onClick={(event) => {
+        model.accountSettingsReturnFocus.current = event.currentTarget;
+        model.setAccountSettingsOpen(true);
+      }}
+    >
+      AI settings
+    </Button>
+  );
   return (
     <>
       {model.activeView === DashboardView.Tutor && (
@@ -46,6 +60,7 @@ function SubjectAIContent({
             disabled={model.reviewSaving || model.reviewSaveFailed || Boolean(unavailableReason)}
             unavailableReason={unavailableReason}
             connectionPrompt={connectionPrompt}
+            setupAction={setupAction}
           />
         </div>
       )}
@@ -61,6 +76,7 @@ function SubjectAIContent({
           }
         >
           {connectionPrompt}
+          {!materialsActive && setupAction}
           <KnowledgeNotebookPanel
             key={materialsActive ? "materials" : "improve"}
             sessionOnly={!materialsActive}

@@ -25,6 +25,11 @@ export function useSubjectTutor({
   const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [failedTurn, setFailedTurn] = useState<{
+    readonly text: string;
+    readonly error: string;
+  } | null>(null);
+  const [submittedTurn, setSubmittedTurn] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [observedStore, setObservedStore] = useState(store);
   const pending = useRef(false);
@@ -35,6 +40,8 @@ export function useSubjectTutor({
     setLoading(true);
     setHistory([]);
     setQuestion("");
+    setFailedTurn(null);
+    setSubmittedTurn(null);
     setLoadFailed(false);
     setMessage(null);
   }
@@ -83,23 +90,25 @@ export function useSubjectTutor({
       Effect.runFork(Fiber.interrupt(fiber));
     };
   }, [store, history, question, loadFailed, loading]);
-  const ask = () => {
-    if (!api || disabled || loading || pending.current || !question.trim()) return;
+  const submit = (text: string) => {
+    const submitted = text.trim();
+    if (!api || disabled || loading || pending.current || !submitted) return;
     pending.current = true;
     setBusy(true);
     setMessage(null);
-    const submitted = question;
+    setFailedTurn(null);
+    setSubmittedTurn(submitted);
     Effect.runFork(
       askSubjectTutor(api, area, history, submitted).pipe(
         Effect.match({
           onFailure: (error) => {
             if (alive.current && currentStore.current === store)
-              setMessage(tutorApiFailureMessage(error));
+              setFailedTurn({ text: submitted, error: tutorApiFailureMessage(error) });
           },
           onSuccess: (result) => {
             if (alive.current && currentStore.current === store) {
               setHistory(result.history);
-              setQuestion((current) => (current === submitted ? "" : current));
+              setQuestion((current) => (current.trim() === submitted ? "" : current));
             }
           },
         }),
@@ -107,7 +116,10 @@ export function useSubjectTutor({
           Effect.sync(() => {
             if (currentStore.current !== store) return;
             pending.current = false;
-            if (alive.current && currentStore.current === store) setBusy(false);
+            if (alive.current) {
+              setSubmittedTurn(null);
+              setBusy(false);
+            }
           }),
         ),
       ),
@@ -120,6 +132,11 @@ export function useSubjectTutor({
     busy,
     loading,
     message,
-    ask,
+    submittedTurn,
+    failedTurn,
+    ask: () => submit(question),
+    retry: () => {
+      if (failedTurn) submit(failedTurn.text);
+    },
   };
 }

@@ -40,3 +40,44 @@ test("tutor automatically resumes messages and drafts without save or research c
     assert.equal(await page.getByText("Explain mitochondria", { exact: true }).count(), 0);
   });
 });
+
+test("a failed tutor turn retries its original message without losing a new draft", async (t) => {
+  await withBrowser(t, async ({ page }) => {
+    await page.goto(storyUrl("knowledge-tutor-conversation--retry-reply"));
+    const input = page.getByRole("textbox", { name: "Tutor message" });
+    await page.getByRole("button", { name: "Explain a card" }).click();
+    assert.match(await input.inputValue(), /Help me understand this card/);
+    await input.fill("Explain mitochondria");
+    await input.press("Enter");
+    await expectVisible(page.getByText("Waiting for a reply…", { exact: true }));
+    const retry = page.getByRole("button", { name: "Retry message" });
+    await expectVisible(retry);
+    assert.equal(await input.inputValue(), "Explain mitochondria");
+    await input.fill("A separate draft");
+    await retry.click();
+    await expectVisible(
+      page.getByText("Mitochondria generate ATP through cellular respiration.", { exact: true }),
+    );
+    assert.equal(await input.inputValue(), "A separate draft");
+    assert.equal(
+      await page
+        .getByRole("log")
+        .getByText(/Explain mitochondria$/)
+        .count(),
+      1,
+    );
+    assert.equal(await retry.count(), 0);
+  });
+});
+
+test("unavailable Tutor opens AI settings from the composer", async (t) => {
+  await withBrowser(t, async ({ page }) => {
+    await page.goto(storyUrl("screens-recall-dashboard--tutor-conversation"));
+    const settings = page.getByRole("button", { name: "AI settings", exact: true });
+    await expectVisible(settings);
+    await settings.click();
+    await expectVisible(page.getByRole("dialog", { name: "Account settings" }));
+    await page.keyboard.press("Escape");
+    assert.equal(await settings.evaluate((button) => button === document.activeElement), true);
+  });
+});

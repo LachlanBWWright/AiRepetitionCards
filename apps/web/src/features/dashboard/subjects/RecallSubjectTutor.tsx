@@ -1,8 +1,9 @@
-import type { AgentDialogue } from "@recall/application";
+import { subjectTutorStarters, type AgentDialogue } from "@recall/application";
 import { useMemo } from "react";
 import { useSubjectTutor } from "@recall/react";
 import { createBrowserTutorConversationStore } from "@/lib/tutor-conversation-store";
 import type { KnowledgeArea } from "@recall/domain";
+import { Button } from "@recall/ui-web";
 import { Alert } from "@recall/ui-web/components/alert";
 import type { ChatModelSelection } from "@/components/tutor/chat/ChatModelPicker";
 import { ChatRoom } from "@/components/tutor/chat/ChatRoom";
@@ -15,6 +16,7 @@ export function RecallSubjectTutor({
   disabled,
   unavailableReason,
   connectionPrompt,
+  setupAction,
   conversationScope,
   renderHandover,
 }: {
@@ -26,6 +28,7 @@ export function RecallSubjectTutor({
   readonly disabled: boolean;
   readonly unavailableReason?: string | null;
   readonly connectionPrompt?: ReactNode;
+  readonly setupAction?: ReactNode;
 }) {
   const store = useMemo(
     () => createBrowserTutorConversationStore(conversationScope, area.id),
@@ -48,7 +51,29 @@ export function RecallSubjectTutor({
       busy={busy}
       disabled={disabled || chat.loading}
       maxLength={2000}
-      pendingMessage={busy ? question : undefined}
+      pendingMessage={chat.submittedTurn ?? undefined}
+      failedTurn={chat.failedTurn}
+      onRetry={chat.retry}
+      setupAction={setupAction}
+      starterActions={
+        !disabled &&
+        !chat.loading &&
+        !question.trim() && (
+          <div className="flex flex-wrap justify-center gap-2">
+            {subjectTutorStarters.map(({ label, prompt }) => (
+              <Button
+                key={label}
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setQuestion(prompt)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        )
+      }
       afterMessages={
         <>
           {unavailableReason && (

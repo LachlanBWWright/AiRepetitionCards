@@ -38,7 +38,7 @@ export function NativeImprovementChat({
       tools={renderHandover?.(history)}
       label="Improve"
       greeting="What would you like to improve?"
-      placeholder="Message Improve…"
+      placeholder="Describe a gap or a card to improve…"
       messages={messages}
       value={model.answer}
       onChange={model.setAnswer}

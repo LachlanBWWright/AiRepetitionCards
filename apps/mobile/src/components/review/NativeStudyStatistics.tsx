@@ -103,12 +103,12 @@ export function NativeStudyStatistics({
         <Text className="text-2xl font-bold text-recall-ink">
           {stats.trueRetention === null
             ? "No attempts yet"
-            : `${(stats.trueRetention * 100).toFixed(0)}%`}
+            : `${stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} of ${stats.retentionAttempts} recalled`}
         </Text>
         <Text className="text-sm text-recall-muted">
-          {stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} successful recalls
-          from {stats.retentionAttempts} first daily attempts. Again counts as a miss; Hard, Good
-          and Easy count as successful recalls.
+          {stats.trueRetention === null
+            ? "Recall success appears after your first eligible review."
+            : `${(stats.trueRetention * 100).toFixed(0)}% across first daily attempts. Hard, Good and Easy count as successful recalls.`}
         </Text>
       </View>
       <Text className="font-bold text-recall-ink">Upcoming reviews · next 7 days</Text>

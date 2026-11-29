@@ -7,22 +7,47 @@ import {
 import { NativeReviewLearningActivities } from "./NativeReviewLearningActivities";
 import type { LearningActivitiesProps } from "../../../hooks/use-learning-activities";
 
-export function NativeReviewActivityCard({
-  activities,
-  ...props
-}: NativeTodayScreenReviewCardProps & { readonly activities?: LearningActivitiesProps }) {
+export function useReviewActivityInteraction(cardId: string | undefined) {
   const [state, setState] = useState<{
-    readonly cardId: string;
+    readonly cardId: string | undefined;
     readonly open: boolean;
     readonly accepted: boolean;
   } | null>(null);
-  const current = state?.cardId === props.card.id ? state : null;
+  const current = state?.cardId === cardId ? state : null;
+  return {
+    open: current?.open ?? false,
+    accepted: current?.accepted ?? false,
+    onOpenChange: (open: boolean) =>
+      setState((previous) => ({
+        cardId,
+        open,
+        accepted: previous?.cardId === cardId && Boolean(previous?.accepted),
+      })),
+    onAccepted: () =>
+      setState((previous) => ({
+        cardId,
+        open: previous?.cardId === cardId && Boolean(previous?.open),
+        accepted: true,
+      })),
+  };
+}
+
+export function NativeReviewActivityCard({
+  activities,
+  interaction,
+  ...props
+}: NativeTodayScreenReviewCardProps & {
+  readonly activities?: LearningActivitiesProps;
+  readonly interaction: ReturnType<typeof useReviewActivityInteraction>;
+}) {
   return (
     <View>
       <NativeTodayScreenReviewCard
         {...props}
-        automationPaused={Boolean(props.automationPaused || current?.open || current?.accepted)}
-        interactionPaused={Boolean(props.interactionPaused || current?.open)}
+        automationPaused={Boolean(
+          props.automationPaused || interaction.open || interaction.accepted,
+        )}
+        interactionPaused={Boolean(props.interactionPaused || interaction.open)}
       />
       {activities && (
         <NativeReviewLearningActivities
@@ -30,20 +55,8 @@ export function NativeReviewActivityCard({
           {...activities}
           disabled={Boolean(activities.disabled || props.interactionPaused)}
           card={props.card}
-          onOpenChange={(open) => {
-            setState((previous) => ({
-              cardId: props.card.id,
-              open,
-              accepted: previous?.cardId === props.card.id && previous.accepted,
-            }));
-          }}
-          onAccepted={() => {
-            setState((previous) => ({
-              cardId: props.card.id,
-              open: previous?.cardId === props.card.id && previous.open,
-              accepted: true,
-            }));
-          }}
+          onOpenChange={interaction.onOpenChange}
+          onAccepted={interaction.onAccepted}
           onReturn={props.onShowAnswer}
         />
       )}

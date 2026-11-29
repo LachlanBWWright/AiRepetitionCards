@@ -48,7 +48,7 @@ export type { LocalTutorPorts, LocalTutorInference } from "./workflow/local-tuto
 
 export * from "./transport/tutor-budget-transport";
 
-export { askSubjectTutor, type SubjectDialogue } from "./chat/subject-tutor";
+export { askSubjectTutor, subjectTutorStarters, type SubjectDialogue } from "./chat/subject-tutor";
 
 export {
   improvementMessages,

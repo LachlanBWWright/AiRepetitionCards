@@ -16,7 +16,7 @@ const modes = [
   { value: "overview", label: "Overview" },
   { value: "review", label: "Review" },
   { value: "tutor", label: "Tutor" },
-  { value: "improve", label: "Improve" },
+  { value: "improve", label: "Improve cards" },
 ] as const;
 export function AppSubjectWorkspace({
   model,

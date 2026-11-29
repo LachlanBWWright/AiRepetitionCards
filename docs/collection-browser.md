@@ -70,7 +70,10 @@ whole-family writes, preserved card movement and protected source deletion.
 Run `pnpm benchmark:collection` through the root tooling slot.
 The synthetic 50,000-card fixture measures serialization, initial SQLite write, opening reads,
 search-index construction, selective search, a real scheduled answer, review serialization/write,
-a localized edit and backup reading/encoding.
+a localized edit and backup reading/encoding. It also runs 100 answers through
+queue selection, rating and desktop snapshot serialization/write. It verifies
+all 100 reviews are in the final snapshot and reports median, p95 and max
+answer times.
 It reports changed chunk counts in addition to timings. It uses in-memory SQLite to isolate
 application work; disk durability, network sync, app launch, review workflow latency and physical
 device performance require separate acceptance measurements. Timings are diagnostic, not CI gates.

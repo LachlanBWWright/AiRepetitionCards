@@ -7,7 +7,7 @@ import { NativeRichTextEditor } from "../rich/NativeRichTextEditor";
 import { NativeButton } from "@recall/ui-native";
 import { NativeCardEditorSection } from "./NativeCardEditorSection";
 import { Text, View } from "react-native";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Editor } from "../NativeWorkspaceAuthoringPanel.types";
 
 export type CardEditorField = (
@@ -43,6 +43,9 @@ export function NativeWorkspaceCardEditor({
   confirmationPanel,
   saveActions,
 }: NativeWorkspaceCardEditorProps) {
+  const [activeField, setActiveField] = useState<
+    "question" | "answer" | "cloze" | "explanation" | null
+  >(null);
   const [mediaUris] = useNativeCardMedia(mediaStore ?? null, editor.sourceCard, 0);
   const occlusionUri = editor.content.imageOcclusion
     ? mediaUris[editor.content.imageOcclusion.imageMediaId]
@@ -69,6 +72,7 @@ export function NativeWorkspaceCardEditor({
     });
   }
   function changeKind(kind: "basic" | "cloze") {
+    setActiveField(null);
     setEditor({
       ...editor,
       content: {
@@ -103,6 +107,8 @@ export function NativeWorkspaceCardEditor({
         <>
           <NativeRichTextEditor
             label="Question"
+            showFormatting={activeField === "question"}
+            onFocus={() => setActiveField("question")}
             media={editor.content.media}
             value={editor.content.front}
             disabled={locked}
@@ -112,6 +118,8 @@ export function NativeWorkspaceCardEditor({
           />
           <NativeRichTextEditor
             label="Answer"
+            showFormatting={activeField === "answer"}
+            onFocus={() => setActiveField("answer")}
             media={editor.content.media}
             value={editor.content.back}
             disabled={locked}
@@ -124,6 +132,8 @@ export function NativeWorkspaceCardEditor({
         <>
           <NativeRichTextEditor
             label="Cloze text"
+            showFormatting={activeField === "cloze"}
+            onFocus={() => setActiveField("cloze")}
             value={editor.content.cloze?.text ?? ""}
             onChange={changeClozeText}
             media={editor.content.media}
@@ -139,12 +149,16 @@ export function NativeWorkspaceCardEditor({
           )}
         </>
       )}
+      {confirmationPanel}
+      {saveActions}
       <NativeCardEditorSection
         title="Explanation (optional)"
         initiallyOpen={Boolean(editor.content.explanation)}
       >
         <NativeRichTextEditor
           label="Explanation (optional)"
+          showFormatting={activeField === "explanation"}
+          onFocus={() => setActiveField("explanation")}
           value={editor.content.explanation ?? ""}
           media={editor.content.media}
           disabled={locked}
@@ -196,8 +210,6 @@ export function NativeWorkspaceCardEditor({
       </NativeCardEditorSection>
       {assistancePanel}
       {detailsPanel}
-      {confirmationPanel}
-      {saveActions}
     </View>
   );
 }

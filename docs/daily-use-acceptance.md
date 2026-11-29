@@ -46,6 +46,25 @@ independent requests, and rejects invalid rollover hours, look-ahead windows and
 The Supabase integration CI workflow runs these HTTP checks. Its scoped fixture users are removed
 when finished; existing user workspaces are not reset.
 
+## Anki comparison evidence
+
+The local durability tests and the ASP.NET/Supabase study-sync verifier passed
+on this checkout. The local journey covers restart, rejected authentication,
+retry after a lost response, concurrent reviews, conflict resolution and media
+backup/restore. The HTTP verifier exercised independent account-scoped requests
+and removed its fixtures. These runs validate local adapters and local services.
+
+Five licensed Anki decks passed import, review, reimport and export checks.
+Anki 26.9.4 was used independently for a round trip with private scheduling,
+suspension and review history. See [Anki interchange](anki-interchange.md) for
+the compatibility boundaries.
+
+The [collection benchmark](collection-browser.md#reproducible-collection-benchmark)
+now runs 100 answers against 50,000 cards. In one run before and one after reducing
+queue work, the median fell from 165 ms to 139 ms and p95 fell from 191 ms to
+178 ms. These are in-process timings with in-memory SQLite. An installed Anki
+comparison and native hardware-keyboard verification remain open.
+
 ## Signed-device and hosted release gate
 
 Before shipping a candidate, record its commit, artifact checksum, OS/architecture, API environment,

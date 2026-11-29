@@ -1,6 +1,11 @@
 "use client";
 
 import { EmptyState } from "@recall/ui-web";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@recall/ui-web/components/collapsible";
 
 import { readRef } from "@/lib/read-ref";
 
@@ -39,36 +44,35 @@ export function OperatorModerationPanel({ api }: Props) {
   const [visibility, setVisibility] = useState<ReadonlyMap<string, DeckVisibility>>(new Map());
   const [reasons, setReasons] = useState<ReadonlyMap<string, string>>(new Map());
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [queue, setQueue] = useState<"loading" | "ready" | "unavailable">("loading");
   const [busyId, setBusyId] = useState<string | null>(null);
   const mounted = useRef(false);
   const busy = useRef(false);
   const sequence = useRef(0);
 
-  const load = useCallback(
-    async (initial = false) => {
-      if (busy.current) return;
-      const request = ++sequence.current;
-      if (initial) setLoading(true);
-      const result = await run(api.listModerationReports());
-      if (!readRef(mounted) || sequence.current !== request) return;
-      if (result._tag === "Left") setNotice({ kind: "error", message: errorMessage(result.left) });
-      else {
-        setReports(result.right.reports);
-        setNotice(null);
-      }
-      setBusyId(null);
-      if (initial) setLoading(false);
-    },
-    [api],
-  );
+  const load = useCallback(async () => {
+    if (busy.current) return;
+    const request = ++sequence.current;
+    setQueue("loading");
+    const result = await run(api.listModerationReports());
+    if (!readRef(mounted) || sequence.current !== request) return;
+    if (result._tag === "Left") {
+      setQueue("unavailable");
+      setNotice({ kind: "error", message: errorMessage(result.left) });
+    } else {
+      setQueue("ready");
+      setReports(result.right.reports);
+      setNotice(null);
+    }
+    setBusyId(null);
+  }, [api]);
 
   useEffect(() => {
     mounted.current = true;
     let active = true;
     const isActive = () => active;
     void Promise.resolve().then(() => {
-      if (isActive()) void load(true);
+      if (isActive()) void load();
     });
     return () => {
       active = false;
@@ -136,11 +140,17 @@ export function OperatorModerationPanel({ api }: Props) {
       <header className="flex flex-wrap items-center gap-3">
         <div className="mr-auto">
           <h1 className="text-2xl font-semibold">Deck moderation</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {openReports} open reports · access is checked by the server.
-          </p>
+          {queue === "ready" && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {openReports} open {openReports === 1 ? "report" : "reports"}
+            </p>
+          )}
         </div>
-        <Button variant="default" disabled={busyId !== null} onClick={() => void load()}>
+        <Button
+          variant="default"
+          disabled={busyId !== null || queue === "loading"}
+          onClick={() => void load()}
+        >
           Refresh queue
         </Button>
       </header>
@@ -149,15 +159,15 @@ export function OperatorModerationPanel({ api }: Props) {
           {notice.message}
         </Alert>
       )}
-      {loading ? (
+      {queue === "loading" ? (
         <p role="status" className="text-sm text-muted-foreground">
           Loading moderation queue…
         </p>
-      ) : reports.length === 0 ? (
+      ) : queue === "unavailable" ? null : reports.length === 0 ? (
         <EmptyState
           className="rounded-lg border border-dashed p-6"
           title="No reports"
-          description="No reports are available."
+          description="New deck reports will appear here."
         />
       ) : (
         <div className="grid gap-4">
@@ -209,12 +219,11 @@ function ModerationReportCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold">{report.title}</h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {report.reason} · {report.status} · version {report.versionId} ·{" "}
-            {new Date(report.createdAt).toLocaleString()}
+          <p className="mt-1 text-xs text-muted-foreground">Reason: {report.reason}</p>
+          <p className="mt-1 text-sm font-medium">
+            {report.status === "open" ? "Open report" : "Resolved report"}
           </p>
         </div>
-        <span className="text-xs text-muted-foreground">Deck {report.deckId}</span>
       </div>
       <p className="whitespace-pre-wrap rounded-lg bg-muted/40 p-3 text-sm">{report.message}</p>
       <div className="flex flex-wrap gap-2">
@@ -228,13 +237,13 @@ function ModerationReportCard({
           {saving ? "Saving…" : report.status === "open" ? "Resolve report" : "Reopen report"}
         </Button>
       </div>
-      <div className="grid gap-2 border-t pt-3 sm:grid-cols-[1fr_auto]">
-        <div className="grid gap-2">
-          <p className="text-xs text-muted-foreground">
-            {deckStatus
-              ? `Last action: ${deckStatus}`
-              : "Visibility status is not included in the report queue."}
+      <Collapsible className="border-t pt-2">
+        <CollapsibleTrigger>Deck visibility</CollapsibleTrigger>
+        <CollapsibleContent className="grid gap-3">
+          <p className="text-sm text-muted-foreground">
+            Hiding removes this deck from sharing. Restoring makes it available again.
           </p>
+          {deckStatus && <p className="text-xs text-muted-foreground">Last action: {deckStatus}</p>}
           <Textarea
             aria-label={`Moderation reason for ${report.title}`}
             maxLength={2000}
@@ -244,27 +253,37 @@ function ModerationReportCard({
               onReasonChange(event.currentTarget.value);
             }}
           />
-        </div>
-        <div className="flex flex-wrap items-start gap-2">
-          <Button
-            variant="default"
-            disabled={busy || !canChangeVisibility}
-            onClick={() => {
-              onUpdateDeck("hidden");
-            }}
-          >
-            {saving ? "Saving…" : "Hide deck"}
-          </Button>
-          <Button
-            disabled={busy || !canChangeVisibility}
-            onClick={() => {
-              onUpdateDeck("visible");
-            }}
-          >
-            {saving ? "Saving…" : "Restore deck"}
-          </Button>
-        </div>
-      </div>
+          <div className="flex flex-wrap items-start gap-2">
+            <Button
+              variant="destructive"
+              disabled={busy || !canChangeVisibility}
+              onClick={() => {
+                onUpdateDeck("hidden");
+              }}
+            >
+              {saving ? "Saving…" : "Hide deck"}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={busy || !canChangeVisibility}
+              onClick={() => {
+                onUpdateDeck("visible");
+              }}
+            >
+              {saving ? "Saving…" : "Restore deck"}
+            </Button>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+      <Collapsible>
+        <CollapsibleTrigger>Report details</CollapsibleTrigger>
+        <CollapsibleContent className="grid gap-1 break-all text-xs text-muted-foreground">
+          <p>Received {new Date(report.createdAt).toLocaleString()}</p>
+          <p>Deck {report.deckId}</p>
+          <p>Version {report.versionId}</p>
+          <p>Report {report.id}</p>
+        </CollapsibleContent>
+      </Collapsible>
     </article>
   );
 }

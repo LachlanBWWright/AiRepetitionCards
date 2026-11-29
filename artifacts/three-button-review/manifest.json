@@ -1,0 +1,130 @@
+[
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [
+      "default",
+      "outline",
+      "destructive"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [
+      "default",
+      "outline",
+      "destructive"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--connected",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [
+      "outline"
+    ],
+    "close": [
+      "outline"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--connected",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [
+      "outline"
+    ],
+    "close": [
+      "outline"
+    ],
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [
+      "outline",
+      "default"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-card-assistance--split-preview",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [
+      "outline",
+      "default"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "authoring-rich-text--selection-formatting",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "authoring-rich-text--selection-formatting",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [
+      "outline",
+      "default"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [
+      "outline",
+      "default"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--insights",
+    "width": 390,
+    "scrollWidth": 390,
+    "variants": [
+      "outline"
+    ],
+    "close": [],
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--insights",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "variants": [
+      "outline"
+    ],
+    "close": [],
+    "errors": []
+  }
+]

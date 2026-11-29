@@ -1,4 +1,4 @@
-import { NativeButtonPrimitive, NativeButtonText } from "@recall/ui-native";
+import { NativeReviewRatingBar } from "./NativeReviewRatingBar";
 import { cardFieldAppearance } from "@recall/application";
 import { NativeCardExplanation } from "./NativeCardExplanation";
 import { useNativeReviewerControls } from "./useNativeReviewerControls";
@@ -15,13 +15,6 @@ import { NativeAudioAttachment } from "../media/NativeAudioAttachment";
 import { NativeButton } from "../ui/NativeButton";
 import { Card } from "../../../components/ui/card";
 
-const ratings = [
-  ["again", "Again"],
-  ["hard", "Hard"],
-  ["good", "Good"],
-  ["easy", "Easy"],
-] as const satisfies readonly (readonly [ReviewRating, string])[];
-
 export type NativeTodayScreenReviewCardProps = {
   readonly card: Assessment;
   readonly automationPaused?: boolean;
@@ -29,6 +22,7 @@ export type NativeTodayScreenReviewCardProps = {
   readonly reviewerSettings?: ReviewerSettings | undefined;
   readonly flagged: boolean;
   readonly onFlag?: (id: string) => void;
+  readonly dockRatings?: boolean;
   readonly showAnswer: boolean;
   readonly reviewPending: boolean;
   readonly mediaUris: Readonly<Record<string, string>>;
@@ -38,39 +32,6 @@ export type NativeTodayScreenReviewCardProps = {
   readonly onShowAnswer: () => void;
 };
 
-type RatingButtonsProps = Pick<
-  NativeTodayScreenReviewCardProps,
-  "reviewDelays" | "ratingColors" | "reviewPending" | "onReview"
->;
-
-function RatingButtons({ reviewDelays, reviewPending, onReview }: RatingButtonsProps) {
-  return (
-    <View className="flex-row flex-wrap gap-[8px]">
-      {ratings.map(([rating, label]) => (
-        <NativeButtonPrimitive
-          variant="secondary"
-          size="rating"
-          className="flex-1"
-          key={rating}
-          accessibilityRole="button"
-          disabled={reviewPending}
-          accessibilityState={{ disabled: reviewPending, busy: reviewPending }}
-          onPress={() => {
-            onReview(rating);
-          }}
-        >
-          <NativeButtonText variant="secondary">{label}</NativeButtonText>
-          {reviewDelays[rating] && (
-            <NativeButtonText variant="secondary" detail>
-              {reviewDelays[rating]}
-            </NativeButtonText>
-          )}
-        </NativeButtonPrimitive>
-      ))}
-    </View>
-  );
-}
-
 export function NativeTodayScreenReviewCard({
   card,
   reviewerSettings = defaultReviewerSettings,
@@ -79,10 +40,10 @@ export function NativeTodayScreenReviewCard({
   flagged,
   onFlag,
   showAnswer,
+  dockRatings = false,
   reviewPending,
   mediaUris,
   reviewDelays,
-  ratingColors,
   onReview,
   onShowAnswer,
 }: NativeTodayScreenReviewCardProps) {
@@ -189,23 +150,15 @@ export function NativeTodayScreenReviewCard({
             <NativeAudioAttachment key={reference.id} uri={uri} />
           );
         })}
-        {reviewPending && (
-          <Text accessibilityLiveRegion="polite" className="text-recall-muted text-[13px]">
-            Saving review…
-          </Text>
-        )}
         {showAnswer ? (
-          <View className="gap-3">
-            <Text className="text-sm text-recall-muted">
-              Again: forgot · Hard: recalled with difficulty · Good: recalled · Easy: effortless
-            </Text>
-            <RatingButtons
+          !dockRatings && (
+            <NativeReviewRatingBar
               reviewDelays={reviewDelays}
-              ratingColors={ratingColors}
-              reviewPending={locked}
+              disabled={locked}
+              saving={reviewPending}
               onReview={onReview}
             />
-          </View>
+          )
         ) : (
           <NativeButton label="Show answer" disabled={locked} onPress={onShowAnswer} />
         )}

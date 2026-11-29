@@ -5,12 +5,12 @@ import { mockWorkspace } from "../features/workspace/mock-data";
 const meta = {
   title: "Screens/Native Workspace Search",
   component: NativeWorkspaceSearchPanel,
-  parameters: { layout: "fullscreen" },
+  parameters: { layout: "fullscreen", nativePreview: true },
   args: { workspace: mockWorkspace, initialNotebooks: [], onNavigate: () => undefined },
   globals: { viewport: { value: "recallMobile", isRotated: false } },
   decorators: [
     (Story) => (
-      <main style={{ minHeight: 844, padding: 16, background: "#faf9f6" }}>
+      <main className="mx-auto w-full max-w-3xl p-4">
         <Story />
       </main>
     ),

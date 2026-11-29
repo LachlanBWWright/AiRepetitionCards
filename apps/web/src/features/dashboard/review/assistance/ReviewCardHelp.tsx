@@ -49,13 +49,7 @@ export function ReviewCardHelp({
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="secondary"
-          size="default"
-          className="w-full sm:w-auto"
-          disabled={disabled}
-        >
+        <Button type="button" variant="secondary" size="sm" disabled={disabled}>
           <Sparkles className="size-4" aria-hidden="true" />
           Help with this card
         </Button>

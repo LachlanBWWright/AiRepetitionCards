@@ -21,12 +21,11 @@ export function NativeDeckSharingBrowseResults({
     <>
       {decks.map((deck) => (
         <View key={deck.id} className="gap-2 rounded-xl border border-recall-line p-3">
-          <Text className="font-semibold">{deck.title}</Text>
+          <Text className="text-base font-semibold text-recall-ink">{deck.title}</Text>
           <Text className="text-sm text-recall-muted">
-            {deck.authorName || "Community"} · {deck.language || "Language unspecified"} ·{" "}
-            {deck.cardCount} cards · v{deck.version}
+            {deck.cardCount} cards by {deck.authorName || "Community"}
           </Text>
-          <Text className="text-sm">{deck.description}</Text>
+          <Text className="text-sm text-recall-ink">{deck.description}</Text>
           {deck.catalog ? (
             <Text className="text-xs text-recall-muted">
               {deck.catalog.difficulty ?? "Difficulty unspecified"} · about{" "}
@@ -38,7 +37,7 @@ export function NativeDeckSharingBrowseResults({
           ) : null}
           <NativeButton
             label="View deck and versions"
-            variant="default"
+            variant="secondary"
             disabled={busy}
             onPress={() => {
               onOpenDeck(deck.id);

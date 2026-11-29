@@ -144,7 +144,8 @@ export function DeckUpdatesInbox({ api, onReviewVersion }: Props) {
         )}
         <Button
           className="ml-auto"
-          variant="default"
+          variant="secondary"
+          size="sm"
           disabled={busyId !== null}
           onClick={() => void refresh()}
         >
@@ -205,7 +206,7 @@ function DeckUpdateInboxRow({
           {reviewAction}
         </Button>
         {!update.seen && (
-          <Button disabled={busy} onClick={onMarkRead}>
+          <Button variant="secondary" disabled={busy} onClick={onMarkRead}>
             {readAction}
           </Button>
         )}

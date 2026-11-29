@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useWorkspaceShortcut } from "../navigation/useWorkspaceShortcut";
-import { Plus, Shapes } from "lucide-react";
+import { Shapes } from "lucide-react";
 import { Button } from "@recall/ui-web";
 import {
   Dialog,
@@ -34,15 +34,11 @@ export function RecallSubjectActivityDialog({
         <h2 className="sr-only">Card library</h2>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <DialogTrigger asChild>
-            <Button variant="secondary" disabled={disabled} className="flex-1 sm:flex-none">
+            <Button variant="secondary" disabled={disabled} size="sm" className="sm:flex-none">
               <Shapes aria-hidden="true" className="size-4" />
               Learning activities
             </Button>
           </DialogTrigger>
-          <Button disabled={disabled} onClick={onAdd} className="flex-1 sm:flex-none">
-            <Plus aria-hidden="true" className="size-4" />
-            Add card
-          </Button>
         </div>
       </div>
       <DialogContent className="sm:max-w-3xl">

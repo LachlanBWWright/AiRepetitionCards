@@ -84,7 +84,9 @@ export function NativeWorkspaceAuthoringPanel(props: NativeWorkspaceAuthoringPan
         <NativeWorkspaceCardEditor {...sections.cardEditor} />
       )}
       {sections.settingsEditor && <NativeWorkspaceSettingsEditor {...sections.settingsEditor} />}
-      <DeleteConfirmation {...sections.deleteConfirmation} />
+      {(!sections.cardEditor || sections.cardEditor.editor.sourceCard?.noteId) && (
+        <DeleteConfirmation {...sections.deleteConfirmation} />
+      )}
       <View className={editing || browsing ? "hidden" : "gap-3"}>
         <NativeWorkspaceCardLibrary {...sections.cardLibrary} />
       </View>

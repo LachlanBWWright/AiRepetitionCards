@@ -1,3 +1,4 @@
+import { Button } from "@recall/ui-web";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ChatRoom } from "./ChatRoom";
 import { NativeChatRoom } from "../../../../../mobile/src/components/tutor/chat/NativeChatRoom";
@@ -50,6 +51,7 @@ export const Unavailable: Story = {
   args: {
     messages: [],
     disabled: true,
+    setupAction: <Button variant="secondary">AI settings</Button>,
     afterMessages: (
       <p role="status" className="text-sm text-muted-foreground">
         Connect AI in Account to start a conversation.
@@ -58,6 +60,19 @@ export const Unavailable: Story = {
   },
 };
 export const Native: Story = {
+  parameters: { nativePreview: true },
+  render: (args) => <NativeChatRoom {...args} />,
+};
+
+const failedTurn = {
+  text: "What happens when I remove a node?",
+  error: "The tutor could not finish that reply. You can retry this message.",
+};
+export const FailedReply: Story = {
+  args: { failedTurn, onRetry: () => undefined, value: failedTurn.text },
+};
+export const NativeFailedReply: Story = {
+  ...FailedReply,
   parameters: { nativePreview: true },
   render: (args) => <NativeChatRoom {...args} />,
 };
