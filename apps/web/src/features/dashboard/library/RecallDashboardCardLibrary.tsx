@@ -220,7 +220,6 @@ export function RecallDashboardCardLibrary({ model }: { readonly model: RecallDa
             onDelete={(target) => void deleteCard(target)}
             onAdd={addCard}
             workspace={workspace}
-            showDeletedRecovery={false}
             onRestoreVersion={restoreVersion}
             restoring={cardSaving || libraryMutation !== null || reviewSaving || reviewSaveFailed}
             onOpenDuplicate={(candidate) => {

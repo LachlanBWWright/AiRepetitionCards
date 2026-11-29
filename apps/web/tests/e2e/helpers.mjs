@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { setTimeout as delay } from "node:timers/promises";
 import { test } from "node:test";
 import { chromium } from "playwright";
 
@@ -65,51 +64,10 @@ export async function withBrowser(t, run, options = {}) {
       ),
     ]);
     // Assertions and browser failures propagate unchanged to node:test.
-    return Promise.reject(error);
+    throw error;
   } finally {
     if (!failed) await context.tracing.stop();
     await context.close();
     await browser.close();
   }
-}
-
-export async function readWorkspace(page) {
-  return page.evaluate(async () => {
-    const databases = await indexedDB.databases();
-    if (!databases.some((database) => database.name === "recall-workspace")) return null;
-    const raw = await new Promise((resolveValue) => {
-      const request = indexedDB.open("recall-workspace", 1);
-      request.onerror = () => resolveValue(null);
-      request.onsuccess = () => {
-        const database = request.result;
-        const transaction = database.transaction("snapshots", "readonly");
-        const result = transaction.objectStore("snapshots").get("current");
-        let raw = null;
-        result.onsuccess = () => {
-          raw = result.result;
-        };
-        transaction.oncomplete = () => {
-          database.close();
-          resolveValue(raw);
-        };
-        transaction.onerror = () => {
-          database.close();
-          resolveValue(null);
-        };
-      };
-    });
-    return typeof raw === "string" ? JSON.parse(raw) : null;
-  });
-}
-
-/** Bounded polling reads the real committed snapshot, never in-memory React state. */
-export async function waitForWorkspace(page, predicate, timeout = 10_000) {
-  const deadline = Date.now() + timeout;
-  let latest = null;
-  while (Date.now() < deadline) {
-    latest = await readWorkspace(page);
-    if (predicate(latest)) return latest;
-    await delay(50);
-  }
-  assert.fail(`Workspace predicate did not match within ${timeout}ms: ${JSON.stringify(latest)}`);
 }

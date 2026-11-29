@@ -24,7 +24,7 @@ test("inline activities pause review and returning preserves manual rating", asy
     await page.keyboard.press(" ");
     await expectVisible(page.getByText("No review recorded", { exact: true }));
     await page.getByLabel("Your response 1", { exact: true }).fill("My recalled answer");
-    await page.getByRole("button", { name: "Meets rubric", exact: true }).click();
+    await page.getByRole("radio", { name: "Meets rubric", exact: true }).click();
     await page.getByRole("button", { name: "Review assessment", exact: true }).click();
     await page.getByRole("button", { name: "Accept and record attempt", exact: true }).click();
     await expectVisible(page.getByText("Activities retained: 2", { exact: true }));

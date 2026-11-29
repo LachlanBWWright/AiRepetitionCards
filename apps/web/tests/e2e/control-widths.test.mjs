@@ -87,13 +87,10 @@ for (const width of [320, 390, 1440]) {
           .boundingBox();
         assert.ok(searchBounds && filter && tools);
         closeTo(filter.y, tools.y);
-        closeTo(filter.x + filter.width + 12, tools.x);
-        if (width < 1024) {
-          closeTo(filter.x, searchBounds.x);
-          closeTo(tools.x + tools.width, searchBounds.x + searchBounds.width);
-        } else {
-          closeTo(searchBounds.y, filter.y);
-        }
+        closeTo(filter.x + filter.width + 8, tools.x);
+        closeTo(searchBounds.y, filter.y);
+        closeTo(searchBounds.x + searchBounds.width + 8, filter.x);
+        assert.ok(tools.x + tools.width <= width);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       },
       { viewport: { width, height: 1000 } },

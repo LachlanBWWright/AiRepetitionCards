@@ -13,7 +13,7 @@ test("native card draft survives bottom navigation", async (t) => {
       await expectVisible(question);
       await question.fill("Which molecule supplies usable energy to cells?");
       await page.getByRole("tab", { name: /Home/ }).click();
-      await expectVisible(page.getByRole("button", { name: "Show answer", exact: true }));
+      await expectVisible(page.getByRole("heading", { name: "Your subjects", exact: true }));
       await page.getByRole("tab", { name: /Subject/ }).click();
       assert.equal(await question.inputValue(), "Which molecule supplies usable energy to cells?");
     },
@@ -109,7 +109,7 @@ test("native search filters card results and returns explicit no matches", async
       await search.fill("mitochondria");
       const result = page.getByRole("button", { name: /What is the main role of mitochondria/ });
       await expectVisible(result);
-      await page.getByRole("button", { name: "Card", exact: true }).click();
+      await page.getByRole("combobox", { name: "Filter results" }).selectOption("card");
       await expectVisible(page.getByText("1 matches", { exact: true }));
       await expectVisible(result);
       await search.fill("no-matching-material");

@@ -43,12 +43,16 @@ pnpm test:e2e
 ```
 
 The runner builds the real offline web application and Storybook, serves them on an ephemeral
-loopback port and runs Chromium cases with fresh browser contexts. Tests exercise UI actions
-and inspect committed IndexedDB records, covering duplicate decisions, card history and recovery,
-append-only reviews, search filters and navigation, offline reload and workspace isolation.
-Mock Storybook cases cover AI refinement controls and shared native UI interactions without
-provider calls. These native cases render through React Native Web; they do not prove device
-notifications, native SQLite, OCR engines or Electron operating-system integration.
+loopback port and runs Chromium cases with fresh browser contexts. The web shell tests
+exercise signed-out access and offline reload. Card authoring, history and recovery use the
+same renderer with a test implementation of the Electron preload bridge. These tests inspect
+the snapshots written through the bridge to check duplicate decisions, review history and
+corrupt-data preservation. Local integration tests cover actual SQLite persistence.
+
+Storybook cases exercise search, AI refinement controls and shared native UI interactions
+with fixture data and no provider calls. The native cases render through React Native Web.
+Device notifications, native SQLite, OCR engines and Electron operating-system integration
+need separate verification.
 
 External network requests are blocked, and unexpected requests or unhandled page errors fail
 the tests. No Supabase or OpenAI credentials are needed. The runner writes JUnit results to
@@ -57,8 +61,7 @@ E2E CI workflow installs Chromium and uploads these artifacts on pull requests a
 
 `pnpm --filter web test:e2e --check` checks JavaScript syntax only and starts no builds, server
 or browser. `RECALL_E2E_SKIP_BUILD=1 pnpm test:e2e` reuses existing application and Storybook
-builds. Syntax checks are not evidence of passing browser workflows; browser execution was
-deferred locally in accordance with the workspace's no-browser preference.
+builds.
 
 Select individual browser files with `pnpm test:e2e card-workflows.test.mjs`, or use
 `pnpm test:e2e --check card-workflows.test.mjs` for syntax only. Unknown flags, unknown paths

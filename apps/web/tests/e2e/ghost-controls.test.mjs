@@ -22,7 +22,7 @@ test("usage indicator is ghost styled and opens the usage details", async (t) =>
   await withBrowser(t, async ({ page }) => {
     await page.goto(storyUrl("tutor-context-usage--measured"));
     const meter = page.getByRole("button", {
-      name: "Context: 12,500 of 100,000 tokens in the last request",
+      name: "Last request: 12,500 input tokens",
       exact: true,
     });
     await expectVisible(meter);

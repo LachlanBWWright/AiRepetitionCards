@@ -18,7 +18,7 @@ test("refinement requires duplicate consent before applying", async (t) => {
     await consent.check();
     await apply.click();
     await page
-      .getByRole("heading", { name: "Review proposed changes", exact: true })
+      .getByRole("heading", { name: "Suggested changes", exact: true })
       .waitFor({ state: "hidden" });
   });
 });
@@ -26,15 +26,15 @@ test("refinement requires duplicate consent before applying", async (t) => {
 test("split refinements can be discarded without changing the original", async (t) => {
   await withBrowser(t, async ({ page }) => {
     await page.goto(storyUrl("screens-card-assistance--split-preview"));
-    await expectVisible(page.getByRole("heading", { name: "Original", exact: true }));
+    await page.getByRole("button", { name: "Compare original", exact: true }).click();
     await expectVisible(
       page.getByText("When can append allocate a new backing array in Go?", { exact: true }),
     );
-    await page.getByRole("button", { name: "Discard suggestion", exact: true }).click();
+    await page.getByRole("button", { name: "Discard", exact: true }).click();
     await page
-      .getByRole("heading", { name: "Review proposed changes", exact: true })
+      .getByRole("heading", { name: "Suggested changes", exact: true })
       .waitFor({ state: "hidden" });
-    await expectVisible(page.getByRole("button", { name: "Close improvements", exact: true }));
+    await expectVisible(page.getByRole("button", { name: "Improve with AI", exact: true }));
   });
 });
 
@@ -46,9 +46,7 @@ test("failed refinement save retains the proposal for retry", async (t) => {
     await approve.click();
     await expectVisible(page.getByRole("alert"));
     assert.match(await page.getByRole("alert").innerText(), /not saved|remain/i);
-    await expectVisible(
-      page.getByRole("heading", { name: "Review proposed changes", exact: true }),
-    );
+    await expectVisible(page.getByRole("heading", { name: "Suggested changes", exact: true }));
     assert.equal(await approve.isEnabled(), true);
   });
 });
@@ -56,12 +54,12 @@ test("failed refinement save retains the proposal for retry", async (t) => {
 test("offline card improvements keep local checks but disable AI requests", async (t) => {
   await withBrowser(t, async ({ page }) => {
     await page.goto(storyUrl("screens-card-assistance--offline"));
-    await page.getByRole("button", { name: "Improve", exact: true }).click();
+    await page.getByRole("button", { name: "Improve with AI", exact: true }).click();
     const quality = page.getByRole("button", { name: "Check quality", exact: true });
     await expectVisible(quality);
     assert.equal(await quality.isDisabled(), true);
     assert.equal(
-      await page.getByRole("textbox", { name: "Instructions", exact: true }).isDisabled(),
+      await page.getByRole("textbox", { name: "What should change?", exact: true }).isDisabled(),
       true,
     );
   });
@@ -70,7 +68,7 @@ test("offline card improvements keep local checks but disable AI requests", asyn
 test("budget refresh preserves edited limits and usage details remain accessible", async (t) => {
   await withBrowser(t, async ({ page }) => {
     await page.goto(storyUrl("screens-ai-budget-settings--usage"));
-    const daily = page.getByRole("textbox", { name: "Daily requests", exact: true });
+    const daily = page.getByLabel("Daily requests", { exact: true });
     await expectVisible(daily);
     await daily.fill("7");
     await page.getByRole("button", { name: "Refresh usage", exact: true }).click();
@@ -82,8 +80,8 @@ test("budget refresh preserves edited limits and usage details remain accessible
     await expectVisible(page.getByText(/Failed and pending requests count/));
     await daily.fill("-1");
     await page.getByRole("button", { name: "Save limits", exact: true }).click();
-    await expectVisible(page.getByRole("status"));
-    assert.match(await page.getByRole("status").innerText(), /whole numbers/);
+    await expectVisible(page.getByRole("alert"));
+    assert.match(await page.getByRole("alert").innerText(), /whole numbers/);
     assert.equal(await daily.inputValue(), "-1");
   });
 });
@@ -93,16 +91,13 @@ test("failed budget save keeps all edited request caps", async (t) => {
     await page.goto(storyUrl("screens-ai-budget-settings--save-unavailable"));
     const fields = ["Daily requests", "Weekly requests", "Daily research requests"];
     for (const [index, name] of fields.entries()) {
-      await page.getByRole("textbox", { name, exact: true }).fill(String(index + 3));
+      await page.getByLabel(name, { exact: true }).fill(String(index + 3));
     }
     await page.getByRole("button", { name: "Save limits", exact: true }).click();
-    await expectVisible(page.getByRole("status"));
-    assert.match(await page.getByRole("status").innerText(), /not been saved/);
+    await expectVisible(page.getByRole("alert"));
+    assert.match(await page.getByRole("alert").innerText(), /not been saved/);
     for (const [index, name] of fields.entries()) {
-      assert.equal(
-        await page.getByRole("textbox", { name, exact: true }).inputValue(),
-        String(index + 3),
-      );
+      assert.equal(await page.getByLabel(name, { exact: true }).inputValue(), String(index + 3));
     }
   });
 });
@@ -186,7 +181,7 @@ test("local card quality feedback is available before any AI action", async (t) 
   await withBrowser(t, async ({ page }) => {
     await page.goto(storyUrl("screens-card-assistance--local-quality"));
     await expectVisible(page.getByText(/The question uses an absolute or subjective comparison/));
-    await expectVisible(page.getByRole("button", { name: "Improve", exact: true }));
+    await expectVisible(page.getByRole("button", { name: "Improve with AI", exact: true }));
     assert.equal(await page.getByRole("button", { name: "Check quality", exact: true }).count(), 0);
   });
 });

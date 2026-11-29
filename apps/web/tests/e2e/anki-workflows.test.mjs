@@ -152,7 +152,8 @@ test("web browser previews a result and returns from editing with its search int
     t,
     async ({ page }) => {
       await page.goto(storyUrl("screens-recall-dashboard--library-deck-detail"));
-      await page.getByRole("button", { name: "Browse cards", exact: true }).click();
+      const trigger = page.getByRole("button", { name: "Browse cards", exact: true });
+      await trigger.click();
       const browser = page.getByRole("dialog", { name: "Browse cards and notes", exact: true });
       const search = browser.getByRole("textbox", { name: "Search cards and notes", exact: true });
       await search.fill("mitochondria");
@@ -176,6 +177,15 @@ test("web browser previews a result and returns from editing with its search int
       await expectVisible(
         browser.getByText("ATP made through cellular respiration.", { exact: true }),
       );
+      await search.focus();
+      await page.keyboard.press("Shift+Tab");
+      assert.equal(
+        await browser.evaluate((dialog) => dialog.contains(document.activeElement)),
+        true,
+      );
+      await page.keyboard.press("Escape");
+      await browser.waitFor({ state: "hidden" });
+      assert.equal(await trigger.evaluate((button) => button === document.activeElement), true);
     },
     { viewport: { width: 1440, height: 1000 } },
   );

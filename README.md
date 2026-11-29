@@ -146,7 +146,7 @@ publications, and workspace backups. Failed saves retain edits and offer a retry
 
 Select multiple cards to add tags, move, or delete them in one atomic operation. Moving
 preserves card identities, schedules and review history while matching destination objectives.
-Deleted content remains recoverable in **Deleted cards**. Review cards offer **Improve later**; session
+Recover removed cards from **Deleted cards** in the subject’s **Cards** tab. Review cards offer **Improve later**; session
 completion opens flagged cards in Library for editing. Saving an edit clears its flag.
 
 Library offers **Learning activities** alongside ordinary reviews: multiple choice, short

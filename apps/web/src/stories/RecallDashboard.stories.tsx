@@ -340,6 +340,7 @@ export {
   AreaSaveFailure,
   AreaDeletionFailure,
   CardDeletionFailure,
+  DeletedCardRecovery,
 } from "./RecallDashboard.recovery-stories";
 
 export const TutorConversation: Story = {

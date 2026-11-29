@@ -1,54 +1,24 @@
 import assert from "node:assert/strict";
 import { test, withBrowser, storyUrl, expectVisible } from "./helpers.mjs";
 
-const answer = "Mitochondria generate ATP through cellular respiration.";
-test("tutor retention is opt-in, resumes locally, isolates accounts, and deletes", async (t) => {
+test("clearing tutor history requires confirmation and reports whether it succeeded", async (t) => {
   await withBrowser(t, async ({ page }) => {
-    await page.goto(storyUrl("knowledge-tutor-retention--default"));
-    const keep = page.getByRole("checkbox", { name: "Keep this conversation on this device" });
-    const input = page.getByRole("textbox", { name: "Tutor message", exact: true });
-    await expectVisible(input);
-    assert.equal(await keep.isChecked(), false);
-    await input.fill("Explain mitochondria");
-    await page.getByRole("button", { name: "Send message", exact: true }).click();
-    await expectVisible(page.getByText(answer, { exact: true }));
-    await page.reload();
-    await expectVisible(input);
-    assert.equal(await page.getByText(answer, { exact: true }).count(), 0);
-    await keep.click();
+    await page.goto(storyUrl("screens-tutor-privacy--confirm-clear"));
+    const dialog = page.getByRole("dialog", { name: "Clear tutor history?" });
+    await expectVisible(dialog);
+    await expectVisible(dialog.getByRole("button", { name: "Cancel", exact: true }));
+    await expectVisible(dialog.getByRole("button", { name: "Clear tutor history", exact: true }));
+    await page.goto(storyUrl("screens-tutor-privacy--clear-failed"));
     await expectVisible(
-      page.getByRole("checkbox", { name: "Keep this conversation on this device", checked: true }),
+      page.getByText("We could not confirm that tutor history was cleared. Try again."),
     );
-    await input.fill("Explain mitochondria");
-    await page.getByRole("button", { name: "Send message", exact: true }).click();
-    await expectVisible(page.getByText(answer, { exact: true }));
-    await page.waitForFunction(
-      (text) =>
-        Object.keys(localStorage).some(
-          (key) =>
-            key.startsWith("recall-tutor-conversation:") &&
-            localStorage.getItem(key)?.includes(text),
-        ),
-      answer,
+    assert.equal(
+      await dialog.getByRole("button", { name: "Clear tutor history", exact: true }).isEnabled(),
+      true,
     );
-    await page.reload();
-    await expectVisible(page.getByText(answer, { exact: true }));
-    assert.equal(await keep.isChecked(), true);
-    await page.getByRole("button", { name: "Switch account and provider", exact: true }).click();
-    await expectVisible(page.getByText("Current scope: account-b:provider-b", { exact: true }));
-    assert.equal(await page.getByText(answer, { exact: true }).count(), 0);
-    assert.equal(await keep.isChecked(), false);
-    await page.getByRole("button", { name: "Switch account and provider", exact: true }).click();
-    await expectVisible(page.getByText(answer, { exact: true }));
-    await page
-      .getByRole("button", { name: "Delete conversation and start fresh", exact: true })
-      .click();
-    await page.waitForFunction(
-      () => !Object.keys(localStorage).some((key) => key.startsWith("recall-tutor-conversation:")),
+    await page.goto(storyUrl("screens-tutor-privacy--cleared"));
+    await expectVisible(
+      page.getByText("Tutor history cleared. Your cards and reviews are still saved."),
     );
-    await page.reload();
-    await expectVisible(input);
-    assert.equal(await page.getByText(answer, { exact: true }).count(), 0);
-    assert.equal(await keep.isChecked(), false);
   });
 });
