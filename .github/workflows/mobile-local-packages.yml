@@ -37,8 +37,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.2
       - uses: actions/setup-node@v7
         with:
           node-version: 22 # Latest Node 22 satisfies Expo 57 / React Native 0.86 (minimum 22.13).
@@ -89,8 +87,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.2
       - uses: actions/setup-node@v7
         with:
           node-version: 22 # Latest Node 22 satisfies Expo 57 / React Native 0.86 (minimum 22.13).
