@@ -45,13 +45,13 @@ export async function withBrowser(t, run, options = {}) {
     await route.continue();
   });
   await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
-  let failed = false;
+  let failure;
   try {
     await run({ page, context, browser });
     assert.deepEqual(pageErrors, [], "Browser application raised an unhandled error");
     assert.deepEqual(forbiddenRequests, [], "Local tests must not contact external services");
   } catch (error) {
-    failed = true;
+    failure = { error };
     const name = t.name.replace(/[^a-z0-9_-]+/gi, "-").slice(0, 120);
     const directory = resolve(artifacts, name);
     await mkdir(directory, { recursive: true });
@@ -63,11 +63,10 @@ export async function withBrowser(t, run, options = {}) {
         JSON.stringify({ diagnostics, forbiddenRequests }, null, 2),
       ),
     ]);
-    // Assertions and browser failures propagate unchanged to node:test.
-    throw error;
   } finally {
-    if (!failed) await context.tracing.stop();
+    if (!failure) await context.tracing.stop();
     await context.close();
     await browser.close();
   }
+  if (failure) return Promise.reject(failure.error);
 }
