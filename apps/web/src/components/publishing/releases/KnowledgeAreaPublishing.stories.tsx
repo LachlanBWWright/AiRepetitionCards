@@ -17,6 +17,7 @@ import type { KnowledgeArea } from "@recall/domain";
 import type { PublishedMediaGateway } from "@recall/application";
 import type { MediaStore, StoredMediaAsset } from "@recall/local-store";
 import { KnowledgeAreaPublishing } from "./KnowledgeAreaPublishing";
+import { deckSharingStoryApi } from "../sharing/deck-sharing.story-fixtures";
 import { mockWorkspace } from "@/features/workspace/mock-data";
 
 const storyUuid = (index: number) => `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`;
@@ -166,6 +167,7 @@ function PublishingStory({
       onFork={() => !forkRecovery}
       {...(forkRecovery ? { initialForkRecovery: "local-save-failure" as const } : {})}
       transport={mockTransport}
+      readSharedDeck={deckSharingStoryApi.read}
       mediaGateway={mockMediaGateway}
       mediaStore={mockMediaStore}
       {...(review || lifecycle

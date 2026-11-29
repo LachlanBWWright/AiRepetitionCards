@@ -3,6 +3,7 @@ import type {
   PublicationForkOperationStore,
   PublishedMediaGateway,
   PublishingApi,
+  DeckSharingApi,
 } from "@recall/application";
 import type { KnowledgeArea } from "@recall/domain";
 import type { MediaStore, StoredMediaAsset } from "@recall/local-store";
@@ -40,6 +41,7 @@ export type KnowledgeAreaPublishingProps = {
   readonly initialPublishRecovery?: "pending" | "conflict";
   readonly initialForkRecovery?: "local-save-failure";
   readonly transport?: PublishingApi;
+  readonly readSharedDeck?: DeckSharingApi["read"];
   readonly mediaGateway?: PublishedMediaGateway;
   readonly mediaStore?: MediaStore;
   readonly initialPublication?: {

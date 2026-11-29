@@ -57,31 +57,36 @@ async function waitForScreenState(page, shot) {
   }
   if (shot.title !== "Screens/Native AI Tutor") return;
   const root = page.locator('[data-testid="native-tutor-panel"]');
-  if (/proposal|throttled|limiter/.test(shot.name)) {
+  const proposal = /proposal|throttled|limiter/.test(shot.name);
+  const tentative = shot.name.includes("tentative");
+  const weakQuiz = shot.name.includes("weak quiz");
+  const weakObjective = shot.name.includes("weak second objective");
+  if (proposal || tentative || weakQuiz || weakObjective) {
     const conversation = root.getByRole("button", { name: "Ask the tutor", exact: true });
     if (
-      !(await root
-        .getByRole("textbox", { name: "Proposed card question", exact: true })
-        .isVisible()) &&
       (await conversation.count()) &&
       (await conversation.getAttribute("aria-expanded")) !== "true"
     )
       await conversation.click();
+  }
+  if (proposal) {
     await root
       .getByRole("textbox", { name: "Proposed card question", exact: true })
       .waitFor({ state: "visible", timeout: 20_000 });
-  } else if (shot.name.includes("tentative")) {
+  } else if (tentative) {
     await root
       .getByText("This assessment is tentative. Ask for clarification or try another answer.", {
         exact: true,
       })
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  } else if (shot.name.includes("weak quiz")) {
+  } else if (weakQuiz) {
     await root
       .getByText("Your answer: DNA", { exact: true })
       .waitFor({ state: "visible", timeout: 20_000 });
-  } else if (shot.name.includes("weak second objective")) {
+  } else if (weakObjective) {
+    const targets = root.getByRole("button", { name: "Practice targets", exact: true });
+    if ((await targets.getAttribute("aria-expanded")) !== "true") await targets.click();
     await root
       .getByText("Practice target: Gene expression", { exact: true })
       .waitFor({ state: "visible", timeout: 20_000 });

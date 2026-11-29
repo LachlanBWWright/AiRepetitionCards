@@ -63,7 +63,13 @@ jobs:
       - name: Capture every Storybook story
         id: capture-storybook
         continue-on-error: true
-        run: pnpm screenshots
+        env:
+          RECALL_STORYBOOK_URL: http://127.0.0.1:6006
+        run: |
+          python3 -m http.server 6006 --bind 127.0.0.1 --directory apps/web/storybook-static &
+          storybook_server=$!
+          trap 'kill "$storybook_server"' EXIT
+          pnpm screenshots
       - uses: actions/upload-artifact@v4
         if: always() && (steps.capture-storybook.outcome == 'success' || steps.capture-storybook.outcome == 'failure')
         with:
