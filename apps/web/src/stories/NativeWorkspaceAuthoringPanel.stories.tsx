@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from "storybook/test";
 import { useCallback, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "@recall/ui-web";
@@ -83,7 +84,7 @@ const meta = {
   globals: { viewport: { value: "recallMobile", isRotated: false } },
   decorators: [
     (Story) => (
-      <main style={{ minHeight: 844, padding: 16, background: "#faf9f6" }}>
+      <main data-native-preview className="min-h-[844px] bg-background p-4 text-foreground">
         <Story />
       </main>
     ),
@@ -186,6 +187,23 @@ export const DuplicateCards: Story = {
 
 export const NewCardDraft: Story = {
   args: { initialEditor: "basic", createId: () => crypto.randomUUID() },
+};
+export const ActiveCardFormatting: Story = {
+  args: NewCardDraft.args ?? {},
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const question = canvas.getByRole("textbox", { name: "Question" });
+    const answer = canvas.getByRole("textbox", { name: "Answer" });
+    await expect(canvas.queryByRole("button", { name: "Bold" })).not.toBeInTheDocument();
+    await userEvent.click(question);
+    await userEvent.type(question, "What do mitochondria produce?");
+    await expect(canvas.getByRole("button", { name: "Bold" })).toBeVisible();
+    await userEvent.click(answer);
+    await userEvent.type(answer, "ATP");
+    await expect(canvas.getAllByRole("button", { name: "Bold" })).toHaveLength(1);
+    await expect(canvas.getByRole("button", { name: "Save card" })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Cancel editing" })).toBeVisible();
+  },
 };
 export const PendingSaveInteraction: Story = {
   args: { initialEditor: "edit-card" },

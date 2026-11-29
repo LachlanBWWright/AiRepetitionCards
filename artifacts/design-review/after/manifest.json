@@ -1,0 +1,562 @@
+[
+  {
+    "storyId": "screens-native-workspace-authoring--card-library",
+    "title": "Screens/Native Workspace Authoring",
+    "name": "Card Library",
+    "file": "native-authoring-card-library.png",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contentWidth": 390,
+    "contentHeight": 1107,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-workspace-authoring--card-library",
+    "title": "Screens/Native Workspace Authoring",
+    "name": "Card Library",
+    "file": "native-authoring-card-library-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1035,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-ai-tutor--proposal-approval",
+    "title": "Screens/Native AI Tutor",
+    "name": "Tutor · proposal approval (native)",
+    "file": "native-tutor-proposal-approval.png",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "contentWidth": 390,
+    "contentHeight": 1011,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-ai-tutor--proposal-approval",
+    "title": "Screens/Native AI Tutor",
+    "name": "Tutor · proposal approval (native)",
+    "file": "native-tutor-proposal-approval-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--add-card-with-media",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · add card with media",
+    "file": "card-add-media.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--add-card-with-media",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · add card with media",
+    "file": "card-add-media-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "home-study-entry--native",
+    "title": "Home/Study entry",
+    "name": "Native",
+    "file": "home-study-entry--native.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1032,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "home-study-entry--native",
+    "title": "Home/Study entry",
+    "name": "Native",
+    "file": "home-study-entry--native-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1032,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "knowledge-review-assistance--dialog-preview",
+    "title": "Knowledge/Review assistance",
+    "name": "Dialog Preview",
+    "file": "knowledge-review-assistance--dialog-preview.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "knowledge-review-assistance--dialog-preview",
+    "title": "Knowledge/Review assistance",
+    "name": "Dialog Preview",
+    "file": "knowledge-review-assistance--dialog-preview-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "knowledge-review-assistance--native-preview",
+    "title": "Knowledge/Review assistance",
+    "name": "Native Preview",
+    "file": "knowledge-review-assistance--native-preview.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "knowledge-review-assistance--native-preview",
+    "title": "Knowledge/Review assistance",
+    "name": "Native Preview",
+    "file": "knowledge-review-assistance--native-preview-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--long-answer",
+    "title": "Review/Study layout",
+    "name": "Long Answer",
+    "file": "review-study-layout--long-answer.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--long-answer",
+    "title": "Review/Study layout",
+    "name": "Long Answer",
+    "file": "review-study-layout--long-answer-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1105,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--native",
+    "title": "Review/Study layout",
+    "name": "Native",
+    "file": "review-study-layout--native.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "review-study-layout--native",
+    "title": "Review/Study layout",
+    "name": "Native",
+    "file": "review-study-layout--native-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-account-settings-dialog--connected",
+    "title": "Screens/Account settings dialog",
+    "name": "Connected",
+    "file": "screens-account-settings-dialog--connected.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-account-settings-dialog--connected",
+    "title": "Screens/Account settings dialog",
+    "name": "Connected",
+    "file": "screens-account-settings-dialog--connected-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-account--local-only",
+    "title": "Screens/Native Account",
+    "name": "Account · local only (native)",
+    "file": "screens-native-account--local-only.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-account--local-only",
+    "title": "Screens/Native Account",
+    "name": "Account · local only (native)",
+    "file": "screens-native-account--local-only-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-workspace-authoring--new-card-draft",
+    "title": "Screens/Native Workspace Authoring",
+    "name": "New Card Draft",
+    "file": "screens-native-workspace-authoring--new-card-draft.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 2167,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-native-workspace-authoring--new-card-draft",
+    "title": "Screens/Native Workspace Authoring",
+    "name": "New Card Draft",
+    "file": "screens-native-workspace-authoring--new-card-draft-desktop.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1991,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--empty-library",
+    "title": "Screens/Recall Dashboard",
+    "name": "EmptyLibrary",
+    "file": "screens-recall-dashboard--empty-library.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--empty-library",
+    "title": "Screens/Recall Dashboard",
+    "name": "EmptyLibrary",
+    "file": "screens-recall-dashboard--empty-library-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--explore",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · deck collection",
+    "file": "screens-recall-dashboard--explore.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--explore",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · deck collection",
+    "file": "screens-recall-dashboard--explore-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--library-deck-detail",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · open deck",
+    "file": "screens-recall-dashboard--library-deck-detail.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--library-deck-detail",
+    "title": "Screens/Recall Dashboard",
+    "name": "Library · open deck",
+    "file": "screens-recall-dashboard--library-deck-detail-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1138,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--tutor-conversation",
+    "title": "Screens/Recall Dashboard",
+    "name": "Tutor · conversation",
+    "file": "screens-recall-dashboard--tutor-conversation.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-recall-dashboard--tutor-conversation",
+    "title": "Screens/Recall Dashboard",
+    "name": "Tutor · conversation",
+    "file": "screens-recall-dashboard--tutor-conversation-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-workspace-backup-dialog--backup",
+    "title": "Screens/Workspace backup dialog",
+    "name": "Backup",
+    "file": "screens-workspace-backup-dialog--backup.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "screens-workspace-backup-dialog--backup",
+    "title": "Screens/Workspace backup dialog",
+    "name": "Backup",
+    "file": "screens-workspace-backup-dialog--backup-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--conversation",
+    "title": "Tutor/Conversation layout",
+    "name": "Conversation",
+    "file": "tutor-conversation-layout--conversation.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--conversation",
+    "title": "Tutor/Conversation layout",
+    "name": "Conversation",
+    "file": "tutor-conversation-layout--conversation-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--empty",
+    "title": "Tutor/Conversation layout",
+    "name": "Empty",
+    "file": "tutor-conversation-layout--empty.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--empty",
+    "title": "Tutor/Conversation layout",
+    "name": "Empty",
+    "file": "tutor-conversation-layout--empty-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--native",
+    "title": "Tutor/Conversation layout",
+    "name": "Native",
+    "file": "tutor-conversation-layout--native.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--native",
+    "title": "Tutor/Conversation layout",
+    "name": "Native",
+    "file": "tutor-conversation-layout--native-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--unavailable",
+    "title": "Tutor/Conversation layout",
+    "name": "Unavailable",
+    "file": "tutor-conversation-layout--unavailable.png",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "contentWidth": 1440,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  {
+    "storyId": "tutor-conversation-layout--unavailable",
+    "title": "Tutor/Conversation layout",
+    "name": "Unavailable",
+    "file": "tutor-conversation-layout--unavailable-phone.png",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "contentWidth": 390,
+    "contentHeight": 1000,
+    "horizontalOverflow": false,
+    "errors": []
+  }
+]

@@ -1,0 +1,65 @@
+[
+  [
+    "High",
+    "Duplicate review overflows the phone",
+    "cards-duplicate-review--conflicting-answer-390.png",
+    "A 390px viewport produces 561px-wide content. The conflict message is forced onto one line, pushing the page sideways.",
+    "Let the warning wrap as normal body text, contain the row, and align the comparison and checkbox beneath it."
+  ],
+  [
+    "High",
+    "Search results need a mobile layout",
+    "workspace-search--across-everything-390.png",
+    "Three narrow columns force titles and excerpts into fragments. Pale labels disappear against the light story background; the final row is clipped inside the results area.",
+    "Use stacked result rows on phones: metadata, title, then excerpt. Make the story use the real app surface and make internal scrolling clear."
+  ],
+  [
+    "High",
+    "Review settings have inconsistent field widths",
+    "knowledge-review-settings--default-retention-crop.png",
+    "Inputs span the form, but the lapse-action select stops short. Labels and helper text alternate between tight and generous gaps. The full phone page is 3,191px tall.",
+    "Use one field width and spacing rhythm. Group daily limits, scheduling and advanced behavior into clearly labelled sections; use shadcn disclosures for optional settings."
+  ],
+  [
+    "Medium",
+    "Deck settings give destructive actions too much space",
+    "knowledge-deck-settings--complete-390.png",
+    "Each objective repeats a large removal button and generous vertical gaps. The final Save and Reload buttons touch, despite their different roles.",
+    "Use consistent objective sections, compact secondary removal actions, and a footer with a real gap. Stack footer actions at narrow widths."
+  ],
+  [
+    "Medium",
+    "AI assistance buttons form a ragged wall",
+    "screens-card-assistance--split-preview-390.png",
+    "Six actions wrap into uneven rows with unrelated widths. The suggested-change workflow adds more disclosure rows and actions below, weakening the main next step.",
+    "Use a stable two-column action grid on phones, consistent gaps, and one clear proposal action area. Keep comparison details in shared shadcn disclosures."
+  ],
+  [
+    "Medium",
+    "Study materials buries the next step",
+    "screens-study-materials--coverage-plan-crop.png",
+    "The coverage-plan phone story reaches 4,495px. Nested panels and repeated import guidance consume the first screen; the OCR checkbox sits on a separate line from its label.",
+    "Align checkbox and label as one row. Separate source import, extraction review and card generation into clear stages, with optional help in a shadcn collapsible."
+  ],
+  [
+    "Coverage",
+    "Native screenshots cannot validate spacing yet",
+    "screens-native-account--local-only-390.png",
+    "Several native fixtures render as plain text with missing visual spacing and controls. Other native stories have nearly black text on the dark canvas.",
+    "Repair NativeWind/theme integration and platform mocks before treating these as evidence of native-device UI quality."
+  ],
+  [
+    "Coverage",
+    "Named states are not always the rendered states",
+    "screens-recall-dashboard--answer-revealed-390.png",
+    "The \u201cStudy \u00b7 answer revealed\u201d dashboard story renders the subject list. Its screenshot therefore does not cover the answer or rating controls. Similar study fixtures need state assertions.",
+    "Assert the named state before capture, and repair the story setup so answer, cloze, media, saving and recovery screenshots exercise their intended screen."
+  ],
+  [
+    "Coverage",
+    "Native render failures leave real gaps",
+    "knowledge-native-study-tools--default-390.png",
+    "The native study-tools story renders an ExpoFontLoader error. The audit found 19 stories with render failures or browser exceptions across 38 captures.",
+    "Fix font mocks, invalid navigation routes and publishing fixture storage failures, then rerun both viewport captures. Do not count error screens as coverage."
+  ]
+]

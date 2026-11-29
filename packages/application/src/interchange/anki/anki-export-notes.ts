@@ -8,6 +8,16 @@ export const ankiHtml = (text: string): string =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("\n", "<br>");
+// Imported fields already use this attribute-free formatting subset. Re-escape every other
+// segment so edits to an imported note cannot turn arbitrary markup into active content.
+function importedAnkiHtml(text: string): string {
+  const safeToken =
+    /(<\/?(?:b|strong|i|em|u|s|del|code|pre|sub|sup|ul|ol|blockquote)>|&(?:[a-zA-Z][a-zA-Z0-9]{0,31}|#\d{1,7}|#[xX][a-fA-F0-9]{1,6});)/g;
+  return text
+    .split(safeToken)
+    .map((segment, index) => (index % 2 === 0 ? ankiHtml(segment) : segment))
+    .join("");
+}
 function mediaHtml(references: readonly MediaReference[]): string {
   return references
     .map((ref) => {
@@ -17,6 +27,7 @@ function mediaHtml(references: readonly MediaReference[]): string {
     .join("<br>");
 }
 function model(type: NoteType, id: number, deckId: number, seconds: number) {
+  const encode = type.id.startsWith("anki-type:") ? importedAnkiHtml : ankiHtml;
   return {
     id,
     name: type.name,
@@ -43,8 +54,10 @@ function model(type: NoteType, id: number, deckId: number, seconds: number) {
     tmpls: type.templates.map((template, ord) => ({
       name: template.name,
       ord,
-      qfmt: template.clozeField ? `{{cloze:${template.clozeField}}}` : ankiHtml(template.front),
-      afmt: template.clozeField ? `{{cloze:${template.clozeField}}}` : ankiHtml(template.back),
+      qfmt: template.clozeField ? `{{cloze:${template.clozeField}}}` : encode(template.front),
+      afmt:
+        (template.clozeField ? `{{cloze:${template.clozeField}}}` : encode(template.back)) +
+        (template.explanation ? `<hr>${encode(template.explanation)}` : ""),
       bqfmt: "",
       bafmt: "",
       did: null,
@@ -61,8 +74,16 @@ function model(type: NoteType, id: number, deckId: number, seconds: number) {
 const basic: NoteType = {
   id: "fallback",
   name: "Recall Basic",
-  fields: [{ name: "Front" }, { name: "Back" }],
-  templates: [{ id: "basic", name: "Card 1", front: "{{Front}}", back: "{{Back}}" }],
+  fields: [{ name: "Front" }, { name: "Back" }, { name: "Explanation" }],
+  templates: [
+    {
+      id: "basic",
+      name: "Card 1",
+      front: "{{Front}}",
+      back: "{{Back}}",
+      explanation: "{{#Explanation}}{{Explanation}}{{/Explanation}}",
+    },
+  ],
 };
 
 export function buildAnkiExportNotes(area: LearningArea, deckId: number, seconds: number) {
@@ -96,9 +117,12 @@ export function buildAnkiExportNotes(area: LearningArea, deckId: number, seconds
     const key = linked ? note.id : `card:${card.id}`;
     const noteId = notes.get(key)?.id ?? deckId + 1000 + index;
     if (!notes.has(key)) {
+      const encode = note?.id.startsWith("anki-note:") ? importedAnkiHtml : ankiHtml;
       const fields = linked
-        ? type.fields.map((field) => ankiHtml(note.fields[field.name] ?? "")).join("\u001f")
-        : [ankiHtml(card.front), ankiHtml(card.back)].join("\u001f");
+        ? type.fields.map((field) => encode(note.fields[field.name] ?? "")).join("\u001f")
+        : [ankiHtml(card.front), ankiHtml(card.back), ankiHtml(card.explanation ?? "")].join(
+            "\u001f",
+          );
       notes.set(key, {
         id: noteId,
         guid: card.sourceId?.match(/^anki:(.*):\d+$/)?.[1] ?? `recall-${key}`,

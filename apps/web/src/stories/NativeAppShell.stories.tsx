@@ -7,7 +7,6 @@ import {
   applyWorkspaceAuthoringCommand,
   createPublishedMediaGateway,
   createPublishingApi,
-  createTutorApi,
   toKnowledgeArea,
   type PublicationForkOperationStore,
 } from "@recall/application";
@@ -16,12 +15,11 @@ import {
   NativeAppTab,
   type NativeAppTab as NativeAppTabValue,
 } from "../../../mobile/src/navigation";
-import { NativeTodayScreen } from "../../../mobile/src/components/review/NativeTodayScreen";
+import { AppSubjectsHome } from "../../../mobile/src/app/subjects/AppSubjectsHome";
 import {
   NativeWorkspaceAuthoringPanel,
   type NativeWorkspaceAuthoringPanelProps,
 } from "../../../mobile/src/components/authoring/NativeWorkspaceAuthoringPanel";
-import { NativeTutorPanel } from "../../../mobile/src/components/tutor/practice/NativeTutorPanel";
 import { NativePublishingPanel } from "../../../mobile/src/components/publishing/NativePublishingPanel";
 import { NativeAccountPanel } from "../../../mobile/src/components/account/NativeAccountPanel";
 import { mockWorkspace } from "../features/workspace/mock-data";
@@ -48,13 +46,6 @@ const clients = {
   publishing: createPublishingApi(() => Effect.succeed({ status: 503, body: null })),
   media: createPublishedMediaGateway(() => Effect.succeed({ status: 503, body: null })),
 };
-const tutorApi = createTutorApi(() =>
-  Effect.succeed({
-    status: 503,
-    body: { error: "Mock tutor is offline. Your draft remains available." },
-  }),
-);
-
 function applyStoryAuthoringCommand(
   workspace: Workspace,
   command: Parameters<NativeWorkspaceAuthoringPanelProps["onCommand"]>[0],
@@ -73,15 +64,18 @@ function ShellStory({
   initialTab = NativeAppTab.Today,
   initialEditor,
   localOnly = false,
+  emptyWorkspace = false,
 }: {
   readonly initialTab?: NativeAppTabValue;
   readonly initialEditor?: NativeWorkspaceAuthoringPanelProps["initialEditor"];
   readonly localOnly?: boolean;
+  readonly emptyWorkspace?: boolean;
 }) {
-  const [workspace, setWorkspace] = useState(mockWorkspace);
+  const [workspace, setWorkspace] = useState(
+    emptyWorkspace ? { ...mockWorkspace, areas: [] } : mockWorkspace,
+  );
   const [activeTab, setActiveTab] = useState<NativeAppTabValue>(initialTab);
-  const [activeAreaId, setActiveAreaId] = useState<string>("area-biology");
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [activeAreaId, setActiveAreaId] = useState<string | null>("area-biology");
   const operationStore = useMemo<PublicationForkOperationStore>(() => {
     const entries = new Map<string, string>();
     return {
@@ -102,42 +96,34 @@ function ShellStory({
     : null;
   const area = exported && Either.isRight(exported) ? exported.right : null;
   return (
-    <div style={{ height: "100vh", display: "flex", background: "#faf9f6" }}>
+    <div style={{ height: "100vh", display: "flex", background: "var(--recall-paper)" }}>
       <NativeAppShell
         activeTab={activeTab}
         onTabChange={setActiveTab}
         initialTab={initialTab}
         areas={workspace.areas}
         activeAreaId={activeAreaId}
-        onSelectArea={(id) => {
-          setActiveAreaId(id);
-          setShowAnswer(false);
-        }}
+        onSelectArea={setActiveAreaId}
         today={
-          <NativeTodayScreen
-            onOpenLibrary={() => {
-              setActiveTab(NativeAppTab.Library);
+          <AppSubjectsHome
+            model={{
+              workspace,
+              now: now.getTime(),
+              deepPracticeRecommendations: [],
+              reviewPending: false,
+              startStudy: (id) => {
+                setActiveAreaId(id);
+                setActiveTab(NativeAppTab.Library);
+              },
+              setActiveAreaId,
+              setActiveTab,
+              setSubjectMode: () => undefined,
+              setSubjectSection: () => undefined,
+              setCreateSubjectRequest: () => undefined,
+              setShowImportChoices: () => undefined,
+              setReviewAll: () => undefined,
+              message: null,
             }}
-            ready
-            workspace={workspace}
-            activeAreaId={activeAreaId}
-            now={now.getTime()}
-            dateLabel="Sat, Oct 3"
-            message={null}
-            showAnswer={showAnswer}
-            canReset={false}
-            onSelectArea={setActiveAreaId}
-            onHideAnswer={() => {
-              setShowAnswer(false);
-            }}
-            onShowAnswer={() => {
-              setShowAnswer(true);
-            }}
-            onReview={() => {
-              setShowAnswer(false);
-            }}
-            onReset={() => undefined}
-            onImportAnki={() => undefined}
           />
         }
         library={
@@ -152,16 +138,7 @@ function ShellStory({
             }
           />
         }
-        tutor={
-          <NativeTutorPanel
-            area={area}
-            api={localOnly ? null : tutorApi}
-            createId={() => "00000000-0000-4000-8000-000000000811"}
-            initialSessionId={null}
-            onSessionIdChange={() => undefined}
-            onApproveProposal={() => Promise.resolve(null)}
-          />
-        }
+        tutor={null}
         sharing={
           <NativePublishingPanel
             area={area}
@@ -201,7 +178,7 @@ function ShellStory({
 const meta = {
   title: "Screens/Native App Shell",
   component: ShellStory,
-  parameters: { layout: "fullscreen" },
+  parameters: { nativePreview: true, layout: "fullscreen" },
   globals: { viewport: { value: "recallMobile", isRotated: false } },
 } satisfies Meta<typeof ShellStory>;
 export default meta;
@@ -218,10 +195,6 @@ export const CardAttachments: Story = {
   name: "Navigation · Card attachments (native)",
   args: { initialTab: NativeAppTab.Library, initialEditor: "edit-card" },
 };
-export const Tutor: Story = {
-  name: "Navigation · Tutor (native)",
-  args: { initialTab: NativeAppTab.Tutor },
-};
 export const Sharing: Story = {
   name: "Navigation · Sharing (native)",
   args: { initialTab: NativeAppTab.Sharing },
@@ -234,11 +207,9 @@ export const LocalAccount: Story = {
   name: "Navigation · Local account (native)",
   args: { initialTab: NativeAppTab.Account, localOnly: true },
 };
-export const LocalTutor: Story = {
-  name: "Navigation · Local tutor unavailable (native)",
-  args: { initialTab: NativeAppTab.Tutor, localOnly: true },
-};
 export const LocalSharing: Story = {
   name: "Navigation · Local sharing (native)",
   args: { initialTab: NativeAppTab.Sharing, localOnly: true },
 };
+
+export const EmptyHome: Story = { args: { emptyWorkspace: true } };

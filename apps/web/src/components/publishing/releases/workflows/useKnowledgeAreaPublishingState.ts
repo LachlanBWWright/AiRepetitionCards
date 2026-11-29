@@ -39,6 +39,7 @@ type StateDependencies = {
   readonly publicationOperationStore: NonNullable<
     KnowledgeAreaPublishingProps["publicationOperationStore"]
   >;
+  readonly readSharedDeck: NonNullable<KnowledgeAreaPublishingProps["readSharedDeck"]>;
   readonly transport: NonNullable<KnowledgeAreaPublishingProps["transport"]>;
   readonly mediaStore: NonNullable<KnowledgeAreaPublishingProps["mediaStore"]>;
 };
@@ -55,6 +56,7 @@ export function useKnowledgeAreaPublishingState({
   retainDraftsOnDevice,
   publicationOperationStore,
   transport,
+  readSharedDeck,
   mediaStore,
 }: StateDependencies) {
   const releaseDraftStore = useMemo(
@@ -203,6 +205,7 @@ export function useKnowledgeAreaPublishingState({
         area,
         releaseStore,
         transport,
+        readSharedDeck,
         setPreviousReleaseRecord,
       }),
     );
@@ -213,6 +216,7 @@ export function useKnowledgeAreaPublishingState({
     area,
     initialPublication,
     publicationOperationStore,
+    readSharedDeck,
     releaseDraftScope,
     releaseDraftStore,
     transport,

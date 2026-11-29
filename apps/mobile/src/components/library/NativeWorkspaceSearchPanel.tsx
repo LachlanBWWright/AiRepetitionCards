@@ -1,6 +1,8 @@
-import { NativeButton } from "../ui/NativeButton";
+import { NativeButton, NativeCollapsible, NativeSelect } from "@recall/ui-native";
+import { NativeButtonPrimitive, NativeButtonText } from "@recall/ui-native";
+
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Effect, Either, Fiber } from "effect";
 import { NativeTextField } from "../ui/NativeTextField";
 import {
@@ -27,34 +29,10 @@ const labels: Record<WorkspaceSearchKind, string> = {
   suggestion: "Suggestion",
 };
 
-function KindFilterButton({
-  value,
-  selected,
-  onSelect,
-}: {
-  readonly value: WorkspaceSearchKind | null;
-  readonly selected: boolean;
-  readonly onSelect: (value: WorkspaceSearchKind | null) => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      onPress={() => {
-        onSelect(value);
-      }}
-      className="min-h-[44px] justify-center px-[8px]"
-    >
-      <Text
-        className={
-          selected ? "font-bold text-recall-ink" : "text-[12px] leading-[18px] text-recall-muted"
-        }
-      >
-        {value ? labels[value] : "All"}
-      </Text>
-    </Pressable>
-  );
-}
+const searchKinds = [
+  { label: "Everything", value: "all" },
+  ...Object.entries(labels).map(([value, label]) => ({ label, value })),
+];
 export type NativeWorkspaceSearchPanelProps = {
   readonly notebookScope?: string | undefined;
   readonly workspace: Workspace | null;
@@ -73,6 +51,7 @@ export function NativeWorkspaceSearchPanel({
 }: NativeWorkspaceSearchPanelProps) {
   const [query, setQuery] = useState(initialQuery);
   const [searchNow] = useState(() => Date.now());
+  const [helpOpen, setHelpOpen] = useState(false);
   const [kind, setKind] = useState<WorkspaceSearchKind | null>(null);
   const [index, setIndex] = useState<{
     readonly workspace: Workspace | null;
@@ -128,22 +107,19 @@ export function NativeWorkspaceSearchPanel({
         maxLength={500}
         onChangeText={setQuery}
       />
-      <Text className="text-xs text-recall-muted">Card filters: {CARD_SEARCH_HELP}</Text>
+      <NativeSelect
+        label="Filter results"
+        value={kind ?? "all"}
+        options={searchKinds}
+        onValueChange={(value) => {
+          setKind(Object.hasOwn(labels, value) ? (value as WorkspaceSearchKind) : null);
+        }}
+      />
       {queryError && (
         <Text accessibilityRole="alert" className="text-sm text-recall-muted">
           {queryError}
         </Text>
       )}
-      <View className={"flex-row flex-wrap gap-[6px]"}>
-        {[null, ...(Object.keys(labels) as WorkspaceSearchKind[])].map((value) => (
-          <KindFilterButton
-            key={value ?? "all"}
-            value={value}
-            selected={value === kind}
-            onSelect={setKind}
-          />
-        ))}
-      </View>
       {loading && (
         <Text
           accessibilityLiveRegion="polite"
@@ -159,7 +135,7 @@ export function NativeWorkspaceSearchPanel({
       )}
       <NativeButton
         label="Refresh search"
-        tone="soft"
+        variant="secondary"
         disabled={loading || !workspace}
         onPress={() => {
           setRefresh(refresh + 1);
@@ -174,7 +150,8 @@ export function NativeWorkspaceSearchPanel({
         </Text>
       )}
       {results.map((result) => (
-        <Pressable
+        <NativeButtonPrimitive
+          variant="secondary"
           key={result.id}
           accessibilityRole="button"
           disabled={disabled}
@@ -182,20 +159,38 @@ export function NativeWorkspaceSearchPanel({
           onPress={() => {
             onNavigate(result);
           }}
-          className={"gap-[5px] py-[14px] border-t border-recall-line"}
+          className="flex-col items-stretch gap-1"
         >
-          <Text className={"text-[14px] font-semibold text-recall-ink"}>{result.title}</Text>
-          <Text className={"text-[12px] leading-[18px] text-recall-muted"}>
-            {result.areaTitle} · {labels[result.kind]}
-          </Text>
-          <Text className={"text-[13px] leading-[19px] text-recall-ink"}>{result.snippet}</Text>
-        </Pressable>
+          <View className="w-full gap-1">
+            <NativeButtonText variant="secondary">{result.title}</NativeButtonText>
+            <NativeButtonText variant="secondary" detail>
+              {result.areaTitle} · {labels[result.kind]}
+            </NativeButtonText>
+            <NativeButtonText variant="secondary" detail numberOfLines={3}>
+              {result.snippet}
+            </NativeButtonText>
+          </View>
+        </NativeButtonPrimitive>
       ))}
       {!query.trim() && (
         <Text className={"text-[12px] leading-[18px] text-recall-muted"}>
           Enter a word or phrase to search your library.
         </Text>
       )}
+      {query.trim() && !loading && results.length === 0 && !queryError && (
+        <Text className="text-sm text-recall-muted">
+          No matching results. Try a different title or topic.
+        </Text>
+      )}
+      <NativeCollapsible
+        title="Search help"
+        open={helpOpen}
+        onToggle={() => {
+          setHelpOpen(!helpOpen);
+        }}
+      >
+        <Text className="text-sm text-recall-muted">{CARD_SEARCH_HELP}</Text>
+      </NativeCollapsible>
     </View>
   );
 }

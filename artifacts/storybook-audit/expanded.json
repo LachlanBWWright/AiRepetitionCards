@@ -1,0 +1,32 @@
+[
+  {
+    "id": "screens-recall-dashboard--insights",
+    "label": "Workload simulator",
+    "width": 390
+  },
+  {
+    "id": "screens-recall-dashboard--insights",
+    "label": "Workload simulator",
+    "width": 1440
+  },
+  {
+    "id": "cards-duplicate-review--conflicting-answer",
+    "label": "Compare answer",
+    "width": 390
+  },
+  {
+    "id": "cards-duplicate-review--conflicting-answer",
+    "label": "Compare answer",
+    "width": 1440
+  },
+  {
+    "id": "knowledge-deck-settings--complete",
+    "label": "Description and prerequisites",
+    "width": 390
+  },
+  {
+    "id": "knowledge-deck-settings--complete",
+    "label": "Description and prerequisites",
+    "width": 1440
+  }
+]

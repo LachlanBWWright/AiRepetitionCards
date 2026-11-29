@@ -1,3 +1,14 @@
 packages:
   - apps/*
   - packages/*
+
+overrides:
+  "@types/react": 19.3.0
+
+allowBuilds:
+  "@swc/core": false
+  electron: true
+  electron-winstaller: false
+  esbuild: true
+  tesseract.js: false
+  unrs-resolver: false

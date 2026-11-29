@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans,sans-serif)}
+h2,h3,p{margin:0 0 8px} section{margin:12px 0} h3{font-size:14px}
+.row{display:grid;grid-template-columns:54px 1fr 60px;gap:8px;align-items:center;margin:4px 0}
+.track{background:var(--secondary);height:14px;border-radius:4px;overflow:hidden}
+.bar{height:100%}
+</style><h2>100-answer benchmark on 50,000 cards</h2>
+<p>Time per answer includes queue selection, scheduling and an in-memory SQLite snapshot write. Each version was measured once on this checkout.</p><section><h3>Median</h3><div class="row"><span>Before</span><div class="track"><div class="bar" style="width:65.94%;background:var(--chart-1)"></div></div><span>165 ms</span></div><div class="row"><span>After</span><div class="track"><div class="bar" style="width:55.62%;background:var(--chart-2)"></div></div><span>139 ms</span></div></section><section><h3>95th percentile</h3><div class="row"><span>Before</span><div class="track"><div class="bar" style="width:76.44%;background:var(--chart-1)"></div></div><span>191 ms</span></div><div class="row"><span>After</span><div class="track"><div class="bar" style="width:71.33%;background:var(--chart-2)"></div></div><span>178 ms</span></div></section><section><h3>Slowest</h3><div class="row"><span>Before</span><div class="track"><div class="bar" style="width:97.17%;background:var(--chart-1)"></div></div><span>243 ms</span></div><div class="row"><span>After</span><div class="track"><div class="bar" style="width:81.06%;background:var(--chart-2)"></div></div><span>203 ms</span></div></section></html>

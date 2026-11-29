@@ -39,15 +39,15 @@ function NativeDeckSharingUpdateRow({
         {new Date(update.createdAt).toLocaleDateString()}
       </Text>
       <NativeButton
-        label="Review exact public version"
-        tone="soft"
+        label="Review update"
+        variant="default"
         disabled={busy}
         onPress={() => onReviewVersion?.(update.latestVersionId)}
       />
       {!update.seen ? (
         <NativeButton
-          label="Mark as reviewed"
-          tone="soft"
+          label="Mark as read"
+          variant="secondary"
           disabled={busy}
           onPress={() => onMarkUpdateRead?.(update.areaId, update.latestVersionId)}
         />
@@ -98,7 +98,7 @@ export function NativeDeckSharingPanelAccount({
               </Text>
               <NativeButton
                 label="Manage"
-                tone="soft"
+                variant="default"
                 disabled={busy}
                 onPress={() => onManageDeck?.(deck.id)}
               />
@@ -113,7 +113,7 @@ export function NativeDeckSharingPanelAccount({
               </Text>
               <NativeButton
                 label="Unfollow"
-                tone="soft"
+                variant="default"
                 disabled={busy}
                 onPress={() => onUnfollow?.(item.areaId)}
               />

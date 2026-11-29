@@ -2,14 +2,15 @@ import { Effect, Either } from "effect";
 import {
   readReleaseBaseline,
   type PublishingApi,
+  type DeckSharingApi,
   type ReleaseDraftStore,
 } from "@recall/application";
 import type { KnowledgeArea } from "@recall/domain";
-import { deckSharingApi } from "@/lib/deck-sharing-api";
 
 type BaselineDependencies = {
   readonly area: KnowledgeArea;
   readonly releaseStore: ReleaseDraftStore;
+  readonly readSharedDeck: DeckSharingApi["read"];
   readonly transport: PublishingApi;
   readonly setPreviousReleaseRecord: (record: {
     readonly areaId: string;
@@ -21,6 +22,7 @@ export function readPreviousReleaseBaseline({
   area,
   releaseStore,
   transport,
+  readSharedDeck,
   setPreviousReleaseRecord,
 }: BaselineDependencies) {
   return Effect.either(readReleaseBaseline(releaseStore, area.id)).pipe(
@@ -30,7 +32,7 @@ export function readPreviousReleaseBaseline({
           setPreviousReleaseRecord({ areaId: area.id, value: saved.right });
       }),
     ),
-    Effect.flatMap(() => Effect.either(deckSharingApi.read(area.id))),
+    Effect.flatMap(() => Effect.either(readSharedDeck(area.id))),
     Effect.flatMap((detail) => {
       if (Either.isLeft(detail) || !detail.right.canManage) return Effect.void;
       return Effect.either(transport.read(detail.right.deck.latestVersionId)).pipe(

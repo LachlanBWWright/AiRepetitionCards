@@ -30,6 +30,7 @@ export function createCardEditorSection(
     | "setKeptDuplicateDraft"
     | "saveCard"
     | "viewData"
+    | "open"
   >,
 ) {
   const {
@@ -119,6 +120,9 @@ export function createCardEditorSection(
         locked={locked}
         pending={pending}
         saveCard={saveCard}
+        onCancel={() => {
+          input.open(null);
+        }}
       />
     ),
   };

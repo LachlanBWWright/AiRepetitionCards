@@ -12,6 +12,7 @@ import {
 } from "@/lib/publishing/publication-operation-store";
 import { publishedMediaGateway } from "@/features/workspace/published-media-api";
 import { browserMediaStore } from "@/features/workspace/browser-media-store";
+import { deckSharingApi } from "@/lib/deck-sharing-api";
 import { publishingApi } from "@/lib/publishing-api";
 import type { KnowledgeAreaPublishingProps } from "./KnowledgeAreaPublishingTypes";
 import { KnowledgeAreaPublishingPublishForm } from "./forms/KnowledgeAreaPublishingPublishForm";
@@ -22,6 +23,9 @@ import { KnowledgeAreaPublishingSubmitButton } from "./forms/KnowledgeAreaPublis
 import { KnowledgeAreaPublishingShareLink } from "./forms/KnowledgeAreaPublishingShareLink";
 import { KnowledgeAreaPublishingShareControls } from "./forms/KnowledgeAreaPublishingShareControls";
 
+const readDeck: NonNullable<KnowledgeAreaPublishingProps["readSharedDeck"]> = (id) =>
+  deckSharingApi.read(id);
+
 export function KnowledgeAreaPublishing({
   area,
   embedded = false,
@@ -29,6 +33,7 @@ export function KnowledgeAreaPublishing({
   onFork,
   onUpdate,
   transport = publishingApi,
+  readSharedDeck = readDeck,
   mediaGateway = publishedMediaGateway,
   mediaStore = browserMediaStore,
   initialPublication,
@@ -55,6 +60,7 @@ export function KnowledgeAreaPublishing({
     retainDraftsOnDevice,
     publicationOperationStore,
     transport,
+    readSharedDeck,
     mediaStore,
   });
   const actions = useKnowledgeAreaPublishingActions({

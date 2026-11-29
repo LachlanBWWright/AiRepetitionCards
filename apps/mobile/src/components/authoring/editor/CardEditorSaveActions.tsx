@@ -1,3 +1,4 @@
+import { View } from "react-native";
 import { NativeButton } from "../../ui/NativeButton";
 import type { Editor } from "../NativeWorkspaceAuthoringPanel.types";
 
@@ -7,6 +8,7 @@ export type CardEditorSaveActionsProps = {
   readonly editor: CardEditor;
   readonly locked: boolean;
   readonly pending: boolean;
+  readonly onCancel: () => void;
   readonly saveCard: (continueAdding: boolean) => void;
 };
 
@@ -15,26 +17,34 @@ export function CardEditorSaveActions({
   locked,
   pending,
   saveCard,
+  onCancel,
 }: CardEditorSaveActionsProps) {
   return (
-    <>
+    <View className="flex-row flex-wrap items-center gap-2">
+      <NativeButton
+        label={pending ? "Saving card…" : editor.mode === "create" ? "Save card" : "Save changes"}
+        variant="default"
+        disabled={locked}
+        onPress={() => {
+          saveCard(false);
+        }}
+      />
+      <NativeButton
+        label="Cancel editing"
+        variant="secondary"
+        disabled={locked}
+        onPress={onCancel}
+      />
       {editor.mode === "create" && (
         <NativeButton
-          label="Save and add another"
+          label="Save & add another"
+          variant="secondary"
           disabled={locked}
           onPress={() => {
             saveCard(true);
           }}
         />
       )}
-      <NativeButton
-        label={pending ? "Saving…" : editor.mode === "create" ? "Save and finish" : "Save changes"}
-        tone="soft"
-        disabled={locked}
-        onPress={() => {
-          saveCard(false);
-        }}
-      />
-    </>
+    </View>
   );
 }

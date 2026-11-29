@@ -1,0 +1,74 @@
+[
+  {
+    "id": "design-system-button--full-screen-catalog",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "RECALL · DESIGN SYSTEM\n\nActions that feel clear.\n\nA small button set for focused study workflows.\n\nPrimary\n\nThe next important action.\n\nStart studying\nDanger\n\nA destructive action that needs attention",
+    "errors": []
+  },
+  {
+    "id": "design-system-button--full-screen-catalog",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "RECALL · DESIGN SYSTEM\n\nActions that feel clear.\n\nA small button set for focused study workflows.\n\nPrimary\n\nThe next important action.\n\nStart studying\nDanger\n\nA destructive action that needs attention",
+    "errors": []
+  },
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Workspace backup\n\nSave a copy of your workspace or restore an existing backup.\n\nSave a backup\n\nDownload all decks, schedules, review history and attachments.\n\nSave workspace backup\nRestore a backup\n\nC",
+    "errors": []
+  },
+  {
+    "id": "screens-workspace-backup-dialog--backup",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Workspace backup\n\nSave a copy of your workspace or restore an existing backup.\n\nSave a backup\n\nDownload all decks, schedules, review history and attachments.\n\nSave workspace backup\nRestore a backup\n\nC",
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1000,
+    "error": false,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in Ch",
+    "errors": []
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in Ch",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--today-desktop",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1006,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--today-desktop",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBr",
+    "errors": []
+  }
+]

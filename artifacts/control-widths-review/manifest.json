@@ -1,0 +1,142 @@
+[
+  {
+    "id": "screens-recall-dashboard--edit-learning-area",
+    "width": 390,
+    "file": "screens-recall-dashboard--edit-learning-area-390.png",
+    "scrollWidth": 390,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject with AI.\n\nReview all due\nDaily priority\nCell biology\n\n4 cards · 2 due\n\nReview\nTutor\nImprove\nSpanish · essentials\n\n2 cards · 1 due\n\nReview\nTutor\nImprove\nLinear algebra\n\n1 card · Nothing due\n\nReview\nTutor\nImprove\n×\nEdit subject\nSubject name\n\nColor (optional)\n\nCancel\nSave changes"
+  },
+  {
+    "id": "screens-recall-dashboard--edit-learning-area",
+    "width": 1440,
+    "file": "screens-recall-dashboard--edit-learning-area-1440.png",
+    "scrollWidth": 1440,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject with AI.\n\nReview all due\nDaily priority\nCell biology\n\n4 cards · 2 due\n\nReview\nTutor\nImprove\nSpanish · essentials\n\n2 cards · 1 due\n\nReview\nTutor\nImprove\nLinear algebra\n\n1 card · Nothing due\n\nReview\nTutor\nImprove\n×\nEdit subject\nSubject name\n\nColor (optional)\n\nCancel\nSave changes"
+  },
+  {
+    "id": "screens-recall-dashboard--add-card-with-media",
+    "width": 390,
+    "file": "screens-recall-dashboard--add-card-with-media-390.png",
+    "scrollWidth": 390,
+    "text": "Collapse sidebar\nRecall\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject with AI.\n\nReview all due\nDaily priority\nCell biology\n\n4 cards · 2 due\n\nReview\nTutor\nImprove\nSpanish · essentials\n\n2 cards · 1 due\n\nReview\nTutor\nImprove\nLinear algebra\n\n1 card · Nothing due\n\nReview\nTutor\nImprove\n×\nRecord pronunciation\n\nPreview the recording, attach it, then save the card.\n\nAppearance, answer and pronunciation\nAdd card\n\nCell biology\n\nUse shared notes and templates\nCard type\nQuestion and answer\nQuestion and answer\nCloze · fill the gap\nQuestion\nFormatted preview\nAnswer\nFormatted preview\nExplanation (optional)\nFormatted preview\n\nKeep the answer concise. Supporting material is available after you reveal the answer.\n\nTo create image occlusion, attach an image, save the card, then reopen it.\n\nCard details\nSave and add another\nCancel\nSave and finish"
+  },
+  {
+    "id": "screens-recall-dashboard--add-card-with-media",
+    "width": 1440,
+    "file": "screens-recall-dashboard--add-card-with-media-1440.png",
+    "scrollWidth": 1440,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nYour subjects\n\n3 cards due · 0 reviewed today · 12 this week\n\nNew subject\nImport cards\nBrowse shared decks\nReady for your daily review?\n\nReview what’s due, or explore a subject with AI.\n\nReview all due\nDaily priority\nCell biology\n\n4 cards · 2 due\n\nReview\nTutor\nImprove\nSpanish · essentials\n\n2 cards · 1 due\n\nReview\nTutor\nImprove\nLinear algebra\n\n1 card · Nothing due\n\nReview\nTutor\nImprove\n×\nRecord pronunciation\n\nPreview the recording, attach it, then save the card.\n\nAppearance, answer and pronunciation\nAdd card\n\nCell biology\n\nUse shared notes and templates\nCard type\nQuestion and answer\nQuestion and answer\nCloze · fill the gap\nQuestion\nFormatted preview\nAnswer\nFormatted preview\nExplanation (optional)\nFormatted preview\n\nKeep the answer concise. Supporting material is available after you reveal the answer.\n\nTo create image occlusion, attach an image, save the card, then reopen it.\n\nCard details\nSave and add another\nCancel\nSave and finish"
+  },
+  {
+    "id": "screens-account--delete-confirmation",
+    "width": 390,
+    "file": "screens-account--delete-confirmation-390.png",
+    "scrollWidth": 390,
+    "text": "RECALL · YOUR ACCOUNT\n\nKeep your learning data portable.\n\nYour export includes cloud data and this browser's private study history.\n\nlearner@example.com\n\nExport account data\nDelete account\nSign out\n\nACCOUNT SETTINGS\n\nDelete your account?\n\nThis permanently deletes your account and synced learning data. Download an account export first if you want a copy.\n\nType DELETE to confirm\nCancel\nDelete account and data\nClose"
+  },
+  {
+    "id": "screens-account--delete-confirmation",
+    "width": 1440,
+    "file": "screens-account--delete-confirmation-1440.png",
+    "scrollWidth": 1440,
+    "text": "RECALL · YOUR ACCOUNT\n\nKeep your learning data portable.\n\nYour export includes cloud data and this browser's private study history.\n\nlearner@example.com\n\nExport account data\nDelete account\nSign out\n\nACCOUNT SETTINGS\n\nDelete your account?\n\nThis permanently deletes your account and synced learning data. Download an account export first if you want a copy.\n\nType DELETE to confirm\nCancel\nDelete account and data\nClose"
+  },
+  {
+    "id": "screens-tutor-privacy--confirm-clear",
+    "width": 390,
+    "file": "screens-tutor-privacy--confirm-clear-390.png",
+    "scrollWidth": 390,
+    "text": "RECALL · CELL BIOLOGY\n\nControl your tutor history.\nTutor history\n\nTutoring sends the selected deck, your answers and relevant conversation to OpenAI. Conversation history is saved to your Recall account. Notebooks are stored separately on this device.\n\nInactive tutor history becomes eligible for deletion after 30 days. Clearing history removes conversations, quiz results and unapproved proposals. Your cards and review history stay saved. This does not delete data retained by OpenAI.\n\nClear tutor history\nClear tutor history?\n\nThis removes all tutor history in your Recall account, including saved conversations, quizzes and unapproved proposals. Your cards and reviews stay saved. This cannot be undone.\n\nCancel\nClear tutor history\nClose"
+  },
+  {
+    "id": "screens-tutor-privacy--confirm-clear",
+    "width": 1440,
+    "file": "screens-tutor-privacy--confirm-clear-1440.png",
+    "scrollWidth": 1440,
+    "text": "RECALL · CELL BIOLOGY\n\nControl your tutor history.\nTutor history\n\nTutoring sends the selected deck, your answers and relevant conversation to OpenAI. Conversation history is saved to your Recall account. Notebooks are stored separately on this device.\n\nInactive tutor history becomes eligible for deletion after 30 days. Clearing history removes conversations, quiz results and unapproved proposals. Your cards and review history stay saved. This does not delete data retained by OpenAI.\n\nClear tutor history\nClear tutor history?\n\nThis removes all tutor history in your Recall account, including saved conversations, quizzes and unapproved proposals. Your cards and reviews stay saved. This cannot be undone.\n\nCancel\nClear tutor history\nClose"
+  },
+  {
+    "id": "screens-anki-import--review-import",
+    "width": 390,
+    "file": "screens-anki-import--review-import-390.png",
+    "scrollWidth": 390,
+    "text": "Clear device data\n\nImport Anki deck\n×\n\nBring your decks\n\nImport an Anki deck\n\nReview this preview before adding anything to your workspace. Imported review history is retained. Supported legacy due dates and intervals are preserved; unsafe formatting is removed.\n\nCell biology essentials\n\n4 cards · 2 reviews · 0 verified attachments\n\nDecks: Biology::Cell structure · Biology::Membranes\n\nQuestion\n\nWhat is the main role of mitochondria?\n\nAnswer\n\nThey produce most of the cell’s usable ATP through cellular respiration.\n\nChoose another\nImport 4 cards"
+  },
+  {
+    "id": "screens-anki-import--review-import",
+    "width": 1440,
+    "file": "screens-anki-import--review-import-1440.png",
+    "scrollWidth": 1440,
+    "text": "Clear device data\n\nImport Anki deck\n×\n\nBring your decks\n\nImport an Anki deck\n\nReview this preview before adding anything to your workspace. Imported review history is retained. Supported legacy due dates and intervals are preserved; unsafe formatting is removed.\n\nCell biology essentials\n\n4 cards · 2 reviews · 0 verified attachments\n\nDecks: Biology::Cell structure · Biology::Membranes\n\nQuestion\n\nWhat is the main role of mitochondria?\n\nAnswer\n\nThey produce most of the cell’s usable ATP through cellular respiration.\n\nChoose another\nImport 4 cards"
+  },
+  {
+    "id": "screens-deck-sharing--publish-unknown-rights",
+    "width": 390,
+    "file": "screens-deck-sharing--publish-unknown-rights-390.png",
+    "scrollWidth": 390,
+    "text": "SHARE KNOWLEDGE\n\nPublish or receive an area\n\nShared content has no personal schedules or review history.\n\nPublish “Cell biology”\nVisibility\nUnlisted · link access\nUnlisted · link access\nPublic access\nRelease notes (optional)\nAttribution\nDifficulty (optional)\nUnspecified\nUnspecified\nBeginner\nIntermediate\nAdvanced\nLicense\nChoose a license\nChoose a license\nCC BY 4.0\nCC BY-SA 4.0\nCC0 1.0\nAll rights reserved\nI own this content or have permission to share it under the selected license.\nDeck quality\n0 suggestions\n\nNo quality issues found. This check does not assess learning mastery.\n\nPublish area\nReceive a shared area\nVersion ID\nAccess token\nif required\nPreview shared area"
+  },
+  {
+    "id": "screens-deck-sharing--publish-unknown-rights",
+    "width": 1440,
+    "file": "screens-deck-sharing--publish-unknown-rights-1440.png",
+    "scrollWidth": 1440,
+    "text": "SHARE KNOWLEDGE\n\nPublish or receive an area\n\nShared content has no personal schedules or review history.\n\nPublish “Cell biology”\nVisibility\nUnlisted · link access\nUnlisted · link access\nPublic access\nRelease notes (optional)\nAttribution\nDifficulty (optional)\nUnspecified\nUnspecified\nBeginner\nIntermediate\nAdvanced\nLicense\nChoose a license\nChoose a license\nCC BY 4.0\nCC BY-SA 4.0\nCC0 1.0\nAll rights reserved\nI own this content or have permission to share it under the selected license.\nDeck quality\n0 suggestions\n\nNo quality issues found. This check does not assess learning mastery.\n\nPublish area\nReceive a shared area\nVersion ID\nAccess token\nif required\nPreview shared area"
+  },
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 390,
+    "file": "screens-recall-dashboard--library-deck-detail-390.png",
+    "scrollWidth": 390,
+    "text": "Collapse sidebar\nRecall\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials\nProgress\nCard library\nLearning activities\nAdd card\nSearch cards\nLearning objective\nAll objectives\n\tQuestion\t\nCard actions\n\n\t\nWhat is the main role of mitochondria?\n\t\n\n\t\nWhere does transcription happen in a eukaryotic cell?\n\t\n\n\t\nWhat does the cell membrane regulate?\n\t\n\n\t\nWhich organelle modifies and packages proteins?\n\t\n\nShowing 4 of 4 cards\n\nSaved in this tab"
+  },
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 1440,
+    "file": "screens-recall-dashboard--library-deck-detail-1440.png",
+    "scrollWidth": 1440,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials\nProgress\nCard library\nLearning activities\nAdd card\nSearch cards\nLearning objective\nAll objectives\n\tQuestion\t\nCard actions\n\n\t\nWhat is the main role of mitochondria?\n\t\n\n\t\nWhere does transcription happen in a eukaryotic cell?\n\t\n\n\t\nWhat does the cell membrane regulate?\n\t\n\n\t\nWhich organelle modifies and packages proteins?\n\t\n\nShowing 4 of 4 cards\n\nSaved in this tab"
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 390,
+    "file": "screens-deck-sharing--owner-management-390.png",
+    "scrollWidth": 390,
+    "text": "All shared decks\nAll shared decks\nMy published decks\nSearch\nLanguage\nTopic\nDifficulty\nAny difficulty\nAny difficulty\nBeginner\nIntermediate\nAdvanced\nActivity\nAny activity\nAny activity\nRecall\nCloze\nCode tracing\nCoding exercise\nStructured interrogation\nMatching\nMultiple choice\nOrdering\nShort answer\nStudy time\nAny duration\nAny duration\nUp to 10 minutes\n11–30 minutes\n31 minutes or more\nCell biology foundations\nv2 · 18 cards\nA concise introduction to cells, organelles, and energy transfer.\nRecall Study Group · en · public\nbiology · cells\nOpen deck page\n\npublic deck · active\n\nCell biology foundations\n\nA concise introduction to cells, organelles, and energy transfer.\n\nBy Recall Study Group · 18 cards · v2\n\nLicense: CC BY 4.0 · Attribution: Adapted from open course materials.\n\nVersion\nVersion 2 · 10/12/2026\nReview selected version\nManage published deck"
+  },
+  {
+    "id": "screens-deck-sharing--owner-management",
+    "width": 1440,
+    "file": "screens-deck-sharing--owner-management-1440.png",
+    "scrollWidth": 1440,
+    "text": "All shared decks\nAll shared decks\nMy published decks\nSearch\nLanguage\nTopic\nDifficulty\nAny difficulty\nAny difficulty\nBeginner\nIntermediate\nAdvanced\nActivity\nAny activity\nAny activity\nRecall\nCloze\nCode tracing\nCoding exercise\nStructured interrogation\nMatching\nMultiple choice\nOrdering\nShort answer\nStudy time\nAny duration\nAny duration\nUp to 10 minutes\n11–30 minutes\n31 minutes or more\nCell biology foundations\nv2 · 18 cards\nA concise introduction to cells, organelles, and energy transfer.\nRecall Study Group · en · public\nbiology · cells\nOpen deck page\n\npublic deck · active\n\nCell biology foundations\n\nA concise introduction to cells, organelles, and energy transfer.\n\nBy Recall Study Group · 18 cards · v2\n\nLicense: CC BY 4.0 · Attribution: Adapted from open course materials.\n\nVersion\nVersion 2 · 10/12/2026\nReview selected version\nManage published deck"
+  },
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 390,
+    "file": "design-system-control-patterns--consistent-controls-390.png",
+    "scrollWidth": 390,
+    "text": "Actions and details\n\nShared controls used throughout Recall.\n\nEveryday actions\nAdd card\nImport cards\nJump to form controls\nPreview\nDelete card\nSaving changes…\nRestore backup\nCompact toolbar\nEdit\nPreview\nForms and dialogs\nAll subjects\nCancel\nSave changes\nMemory and study details\nA longer section title that should wrap cleanly on a narrow screen\nThe chevron remains aligned while the title wraps.\nUnavailable while saving"
+  },
+  {
+    "id": "design-system-control-patterns--consistent-controls",
+    "width": 1440,
+    "file": "design-system-control-patterns--consistent-controls-1440.png",
+    "scrollWidth": 1440,
+    "text": "Actions and details\n\nShared controls used throughout Recall.\n\nEveryday actions\nAdd card\nImport cards\nJump to form controls\nPreview\nDelete card\nSaving changes…\nRestore backup\nCompact toolbar\nEdit\nPreview\nForms and dialogs\nAll subjects\nCancel\nSave changes\nMemory and study details\nA longer section title that should wrap cleanly on a narrow screen\nThe chevron remains aligned while the title wraps.\nUnavailable while saving"
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 390,
+    "file": "screens-account-settings-dialog--long-labels-390.png",
+    "scrollWidth": 390,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in ChatGPT\nSign out of ChatGPT\n\nSelected study content is sent to OpenAI when you use AI. You approve suggested cards before they are added.\n\nTutor history\n\nTutoring sends the selected deck, your answers and relevant conversation to OpenAI. Conversation history is saved on this device for this ChatGPT account. Notebooks are stored separately on this device.\n\nClear tutor history\nClose"
+  },
+  {
+    "id": "screens-account-settings-dialog--long-labels",
+    "width": 1440,
+    "file": "screens-account-settings-dialog--long-labels-1440.png",
+    "scrollWidth": 1440,
+    "text": "Account settings\n\nConnect ChatGPT and manage your account.\n\nChatGPT\nReady\n\nlearner.with.a.long.account.name@example.com\n\nModel\nStudy model with an extended descriptive name\nView usage and limits in ChatGPT\nSign out of ChatGPT\n\nSelected study content is sent to OpenAI when you use AI. You approve suggested cards before they are added.\n\nTutor history\n\nTutoring sends the selected deck, your answers and relevant conversation to OpenAI. Conversation history is saved on this device for this ChatGPT account. Notebooks are stored separately on this device.\n\nClear tutor history\nClose"
+  }
+]

@@ -133,6 +133,7 @@ export function useRecallDashboardEditorState(
   const [cardDraftStale, setCardDraftStale] = useState(demo?.cardEditConflict ?? false);
   const [areaTitle, setAreaTitle] = useState(demoArea?.title ?? "");
   const [front, setFront] = useState(demoCard?.front ?? "");
+  const [explanation, setExplanation] = useState(demoCard?.explanation ?? "");
   const [back, setBack] = useState(demoCard?.back ?? "");
   const [duplicateAcknowledgement, setDuplicateAcknowledgement] = useState<string | null>(null);
   const [imageOcclusion, setImageOcclusion] = useState<ImageOcclusion | undefined>(
@@ -171,6 +172,10 @@ export function useRecallDashboardEditorState(
   const [accountPanelOpen, setAccountPanelOpen] = useState(false);
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const accountSettingsReturnFocus = useRef<HTMLButtonElement | null>(null);
+  function openAccountSettings(trigger: HTMLButtonElement) {
+    accountSettingsReturnFocus.current = trigger;
+    setAccountSettingsOpen(true);
+  }
   const accountMenuTrigger = useRef<HTMLButtonElement>(null);
   const [searchTarget, setSearchTarget] = useState<WorkspaceSearchResult | null>(null);
   const [localActiveView, setLocalActiveView] = useState<DashboardViewValue>(
@@ -232,6 +237,8 @@ export function useRecallDashboardEditorState(
     setFront,
     back,
     setBack,
+    explanation,
+    setExplanation,
     duplicateAcknowledgement,
     setDuplicateAcknowledgement,
     imageOcclusion,
@@ -280,6 +287,7 @@ export function useRecallDashboardEditorState(
     accountSettingsOpen,
     setAccountSettingsOpen,
     accountSettingsReturnFocus,
+    openAccountSettings,
     accountMenuTrigger,
     searchTarget,
     setSearchTarget,

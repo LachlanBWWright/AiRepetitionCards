@@ -1,0 +1,23 @@
+[
+  {
+    "state": "collapsed",
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "railWidth": 64
+  },
+  {
+    "state": "expanded",
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "railWidth": 248
+  },
+  {
+    "state": "mobile",
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "railWidth": 0
+  }
+]

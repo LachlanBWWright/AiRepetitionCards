@@ -1,0 +1,20 @@
+[
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "error": false,
+    "text": "r\nrecall.\nCollapse sidebar\nHome\n3\nYour subjects\n2\nCell biology\n1\nSpanish · essentials\n0\nLinear algebra\nAccount\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials",
+    "errors": []
+  },
+  {
+    "id": "screens-recall-dashboard--library-deck-detail",
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 1198,
+    "error": false,
+    "text": "Collapse sidebar\nRecall\nHome / Subjects\nCell biology\nOverview\n\n4 cards/2 due\n\nReview 2 due\nManage\nCards\nMaterials\nProgress\nCard library\nLearning activities\nAdd card\nSearch cards\nLearning objective\nAll",
+    "errors": []
+  }
+]

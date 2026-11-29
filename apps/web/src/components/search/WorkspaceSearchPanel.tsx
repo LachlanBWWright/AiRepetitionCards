@@ -22,7 +22,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@recall/ui-web";
-import { Badge } from "@recall/ui-web/components/badge";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@recall/ui-web/components/collapsible";
 import {
   Command,
   CommandEmpty,
@@ -31,7 +35,6 @@ import {
   CommandItem,
   CommandList,
 } from "@recall/ui-web/components/command";
-import { Label } from "@recall/ui-web/components/label";
 import { loadBrowserWorkspaceSearchNotebooks } from "@/features/search/load-search-notebooks";
 import {
   localWritesBlocked,
@@ -206,28 +209,39 @@ export function WorkspaceSearchPanel({
     );
   }
   return (
-    <section aria-label="Search library" className="grid gap-4">
+    <section aria-label="Search library" className="flex min-w-0 flex-col gap-4">
       <Command
         shouldFilter={false}
         aria-label="Search library"
         className="overflow-hidden rounded-xl border bg-background shadow-sm"
       >
-        <CommandInput
-          id="workspace-search"
-          aria-label="Search library"
-          autoFocus
-          value={query}
-          maxLength={500}
-          placeholder="Cards, topics, source text…"
-          onValueChange={setQuery}
-        />
+        <div className="flex min-w-0 items-center gap-2 border-b pr-2 [&_[data-slot=command-input-wrapper]]:min-w-0 [&_[data-slot=command-input-wrapper]]:flex-1 [&_[data-slot=command-input-wrapper]]:border-0">
+          <CommandInput
+            id="workspace-search"
+            aria-label="Search library"
+            autoFocus
+            value={query}
+            maxLength={500}
+            placeholder="Cards, topics, source text…"
+            onValueChange={setQuery}
+          />
+          <SearchKindSelect value={filter} onChange={setFilter} />
+        </div>
+        {queryError && (
+          <Alert variant="destructive">
+            <AlertDescription>{queryError}</AlertDescription>
+          </Alert>
+        )}
         {query.trim() && (
           <p role="status" className="border-b bg-muted/30 px-4 py-2 text-xs text-muted-foreground">
             {results.length === 200 ? "200+" : results.length}{" "}
             {results.length === 1 ? "result" : "results"}
           </p>
         )}
-        <CommandList aria-label="Search results" className="min-h-48 max-h-[min(55dvh,28rem)]">
+        <CommandList
+          aria-label="Search results"
+          className="min-h-48 max-h-[min(55dvh,28rem)] overflow-x-hidden"
+        >
           {query.trim() ? (
             <>
               <CommandEmpty className="px-6 py-12">
@@ -240,43 +254,12 @@ export function WorkspaceSearchPanel({
           )}
         </CommandList>
       </Command>
-      <p className="text-xs text-muted-foreground">Card filters: {CARD_SEARCH_HELP}</p>
-      {queryError && (
-        <Alert variant="destructive">
-          <AlertDescription>{queryError}</AlertDescription>
-        </Alert>
-      )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <Label htmlFor="workspace-search-kind" className="text-sm font-medium">
-            Filter results
-          </Label>
-          <p className="text-xs text-muted-foreground">Choose what to include in search</p>
-        </div>
-        <Select
-          value={filter}
-          onValueChange={(next) => {
-            if (next === "all" || Object.hasOwn(labels, next))
-              setFilter(next as WorkspaceSearchKind | "all");
-          }}
-        >
-          <SelectTrigger
-            id="workspace-search-kind"
-            aria-label="Filter results"
-            className="w-44 bg-background"
-          >
-            <SelectValue placeholder="Everything" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Everything</SelectItem>
-            {Object.entries(labels).map(([kind, label]) => (
-              <SelectItem key={kind} value={kind}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <Collapsible>
+        <CollapsibleTrigger>Search help</CollapsibleTrigger>
+        <CollapsibleContent>
+          <p className="max-w-prose text-sm leading-6 text-muted-foreground">{CARD_SEARCH_HELP}</p>
+        </CollapsibleContent>
+      </Collapsible>
       {loading && (
         <p role="status" className="text-xs text-muted-foreground">
           Loading saved materials and discussions…
@@ -287,10 +270,10 @@ export function WorkspaceSearchPanel({
           <AlertDescription>
             {message}{" "}
             <Button
-              variant="link"
-              size="small"
+              variant="default"
+              size="sm"
               type="button"
-              className="h-auto p-0 align-baseline"
+              className="align-baseline"
               onClick={() => {
                 setRevision((value) => value + 1);
               }}
@@ -308,6 +291,46 @@ export function WorkspaceSearchPanel({
         </Alert>
       )}
     </section>
+  );
+}
+
+function SearchKindSelect({
+  value,
+  onChange,
+}: {
+  readonly value: WorkspaceSearchKind | "all";
+  readonly onChange: (value: WorkspaceSearchKind | "all") => void;
+}) {
+  return (
+    <Select
+      value={value}
+      onValueChange={(next) => {
+        if (next === "all" || Object.hasOwn(labels, next))
+          onChange(next as WorkspaceSearchKind | "all");
+      }}
+    >
+      <SelectTrigger
+        aria-label="Filter results"
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") event.stopPropagation();
+        }}
+        className="w-auto max-w-[45%] shrink-0 sm:max-w-52"
+      >
+        <SelectValue placeholder="Everything" />
+      </SelectTrigger>
+      <SelectContent
+        onKeyDown={(event) => {
+          event.stopPropagation();
+        }}
+      >
+        <SelectItem value="all">Everything</SelectItem>
+        {Object.entries(labels).map(([kind, label]) => (
+          <SelectItem key={kind} value={kind}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -338,14 +361,15 @@ function WorkspaceSearchResultItem({
       value={result.id}
       disabled={disabled}
       onSelect={onSelect}
-      className="items-start gap-1 whitespace-normal rounded-lg px-3 py-3"
+      className="min-w-0 flex-col items-stretch gap-2 whitespace-normal rounded-lg px-3 py-3"
     >
-      <span className="flex flex-wrap items-center gap-2">
-        <Badge variant="secondary">{result.areaTitle}</Badge>
-        <Badge variant="outline">{labels[result.kind]}</Badge>
+      <strong className="min-w-0 [overflow-wrap:anywhere]">{result.title}</strong>
+      <span className="text-xs font-medium text-muted-foreground [overflow-wrap:anywhere]">
+        {result.areaTitle} · {labels[result.kind]}
       </span>
-      <strong>{result.title}</strong>
-      <span className="font-normal">{result.snippet}</span>
+      <span className="line-clamp-3 min-w-0 font-normal [overflow-wrap:anywhere]">
+        {result.snippet}
+      </span>
     </CommandItem>
   );
 }

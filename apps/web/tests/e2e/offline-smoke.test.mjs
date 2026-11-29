@@ -1,55 +1,62 @@
 import assert from "node:assert/strict";
-import { appUrl, expectVisible, waitForWorkspace, test, withBrowser } from "./helpers.mjs";
+import { appUrl, expectVisible, test, withBrowser } from "./helpers.mjs";
 
-test("production application loads without credentials and survives an offline reload", async (t) => {
+const heading = "Sign in to access your cards";
+
+test("production web shell loads without credentials and survives an offline reload", async (t) => {
   await withBrowser(t, async ({ page, context }) => {
     await page.goto(appUrl);
-    await expectVisible(page.getByRole("heading", { name: "Today", exact: true }));
-    await expectVisible(page.getByRole("navigation", { name: "Main navigation" }));
+    await expectVisible(page.getByRole("heading", { name: heading, exact: true }));
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, {
       timeout: 60_000,
     });
-    await page.evaluate(() => localStorage.setItem("e2e-persistence-marker", "retained"));
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expectVisible(page.getByRole("heading", { name: "Today", exact: true }));
-    assert.equal(
-      await page.evaluate(() => localStorage.getItem("e2e-persistence-marker")),
-      "retained",
-    );
-    await page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("button", { name: /Library$/ })
-      .click();
-    await expectVisible(page.getByRole("heading", { name: "Library", exact: true }));
+    await expectVisible(page.getByRole("heading", { name: heading, exact: true }));
+    assert.equal(await page.getByRole("button", { name: "New subject", exact: true }).count(), 0);
+    assert.equal(await page.getByRole("button", { name: "Add card", exact: true }).count(), 0);
   });
 });
 
-test("fresh browser contexts do not inherit another user's device data", async (t) => {
-  await withBrowser(t, async ({ page, browser }) => {
+test("signed-out web leaves a legacy workspace database untouched", async (t) => {
+  await withBrowser(t, async ({ page }) => {
     await page.goto(appUrl);
-    await expectVisible(page.getByRole("heading", { name: "Today", exact: true }));
-    await page.evaluate(() => localStorage.setItem("e2e-private-marker", "private"));
-    const original = await waitForWorkspace(page, (value) => value?.schemaVersion === 1);
-    const originalIds = new Set(
-      original.areas.flatMap((area) => area.cards.map((card) => card.id)),
+    await expectVisible(page.getByRole("heading", { name: heading, exact: true }));
+    await page.evaluate(async () => {
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.open("recall-workspace", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("snapshots");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const database = request.result;
+          const transaction = database.transaction("snapshots", "readwrite");
+          transaction.objectStore("snapshots").put("legacy private bytes", "current");
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onerror = () => reject(transaction.error);
+        };
+      });
+    });
+    await page.reload();
+    await expectVisible(page.getByRole("heading", { name: heading, exact: true }));
+    const value = await page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const request = indexedDB.open("recall-workspace", 1);
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const database = request.result;
+            const read = database.transaction("snapshots").objectStore("snapshots").get("current");
+            read.onsuccess = () => {
+              database.close();
+              resolve(read.result);
+            };
+            read.onerror = () => reject(read.error);
+          };
+        }),
     );
-    const isolated = await browser.newContext();
-    try {
-      const secondPage = await isolated.newPage();
-      await secondPage.goto(appUrl);
-      await expectVisible(secondPage.getByRole("heading", { name: "Today", exact: true }));
-      assert.equal(
-        await secondPage.evaluate(() => localStorage.getItem("e2e-private-marker")),
-        null,
-      );
-      const workspace = await waitForWorkspace(secondPage, (value) => value?.schemaVersion === 1);
-      assert.equal(
-        workspace.areas.flatMap((area) => area.cards).some((card) => originalIds.has(card.id)),
-        false,
-      );
-    } finally {
-      await isolated.close();
-    }
+    assert.equal(value, "legacy private bytes");
   });
 });
