@@ -318,7 +318,11 @@ function SearchKindSelect({
       >
         <SelectValue placeholder="Everything" />
       </SelectTrigger>
-      <SelectContent onKeyDown={(event) => event.stopPropagation()}>
+      <SelectContent
+        onKeyDown={(event) => {
+          event.stopPropagation();
+        }}
+      >
         <SelectItem value="all">Everything</SelectItem>
         {Object.entries(labels).map(([kind, label]) => (
           <SelectItem key={kind} value={kind}>

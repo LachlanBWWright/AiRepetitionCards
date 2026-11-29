@@ -70,7 +70,9 @@ function SubjectAI({
             <NativeButton
               label="AI settings"
               variant="secondary"
-              onPress={() => model.setActiveTab(NativeAppTab.Account)}
+              onPress={() => {
+                model.setActiveTab(NativeAppTab.Account);
+              }}
             />
           )}
           <NativeKnowledgeNotebookPanel

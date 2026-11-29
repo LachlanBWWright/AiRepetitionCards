@@ -28,6 +28,9 @@ export function ReviewCardActions({
   disabled,
 }: Props) {
   if (!card) return null;
+  const flag = () => {
+    onFlag?.(card);
+  };
   const edit = () => {
     onEdit?.(card);
   };
@@ -51,7 +54,7 @@ export function ReviewCardActions({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {onFlag && (
-              <DropdownMenuCheckboxItem checked={flagged} onCheckedChange={() => onFlag(card)}>
+              <DropdownMenuCheckboxItem checked={flagged} onCheckedChange={flag}>
                 Improve later
               </DropdownMenuCheckboxItem>
             )}

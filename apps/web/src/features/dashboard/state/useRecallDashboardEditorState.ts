@@ -172,6 +172,10 @@ export function useRecallDashboardEditorState(
   const [accountPanelOpen, setAccountPanelOpen] = useState(false);
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const accountSettingsReturnFocus = useRef<HTMLButtonElement | null>(null);
+  function openAccountSettings(trigger: HTMLButtonElement) {
+    accountSettingsReturnFocus.current = trigger;
+    setAccountSettingsOpen(true);
+  }
   const accountMenuTrigger = useRef<HTMLButtonElement>(null);
   const [searchTarget, setSearchTarget] = useState<WorkspaceSearchResult | null>(null);
   const [localActiveView, setLocalActiveView] = useState<DashboardViewValue>(
@@ -283,6 +287,7 @@ export function useRecallDashboardEditorState(
     accountSettingsOpen,
     setAccountSettingsOpen,
     accountSettingsReturnFocus,
+    openAccountSettings,
     accountMenuTrigger,
     searchTarget,
     setSearchTarget,

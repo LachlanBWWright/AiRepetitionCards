@@ -227,8 +227,8 @@ export function NativeTodayScreen({
         )}
         <Text className="mb-2 text-sm text-recall-muted" accessibilityLiveRegion="polite">
           {session && card
-            ? `${session.remaining} remaining`
-            : `${totalDue} due · ${totalReviews} reviewed today`}
+            ? `${String(session.remaining)} remaining`
+            : `${String(totalDue)} due · ${String(totalReviews)} reviewed today`}
         </Text>
         {session && card && !showAnswer && (
           <Text className="text-sm text-recall-muted">

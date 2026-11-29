@@ -2,10 +2,16 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { controlViolations, controlInventory } from "./ui-control-policy.mjs";
 
-const files = execFileSync("rg", ["--files", "apps", "packages"], { encoding: "utf8" })
-  .trim()
-  .split("\n")
-  .filter((path) => path.endsWith(".tsx") && !/(storybook-static|\/dist\/|\.stories\.)/.test(path));
+const files = execFileSync(
+  "git",
+  ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "apps", "packages"],
+  { encoding: "utf8" },
+)
+  .split("\0")
+  .filter(
+    (path) =>
+      path.endsWith(".tsx") && !/(storybook-static|\/dist\/|\.stories\.|(?:^|\/)\.)/.test(path),
+  );
 const primitives = new Set([
   "packages/ui-web/src/components/button.tsx",
   "packages/ui-web/src/components/collapsible.tsx",

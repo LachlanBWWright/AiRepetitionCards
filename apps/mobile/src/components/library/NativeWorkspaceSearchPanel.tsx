@@ -111,9 +111,9 @@ export function NativeWorkspaceSearchPanel({
         label="Filter results"
         value={kind ?? "all"}
         options={searchKinds}
-        onValueChange={(value) =>
-          setKind(Object.hasOwn(labels, value) ? (value as WorkspaceSearchKind) : null)
-        }
+        onValueChange={(value) => {
+          setKind(Object.hasOwn(labels, value) ? (value as WorkspaceSearchKind) : null);
+        }}
       />
       {queryError && (
         <Text accessibilityRole="alert" className="text-sm text-recall-muted">
@@ -185,7 +185,9 @@ export function NativeWorkspaceSearchPanel({
       <NativeCollapsible
         title="Search help"
         open={helpOpen}
-        onToggle={() => setHelpOpen(!helpOpen)}
+        onToggle={() => {
+          setHelpOpen(!helpOpen);
+        }}
       >
         <Text className="text-sm text-recall-muted">{CARD_SEARCH_HELP}</Text>
       </NativeCollapsible>

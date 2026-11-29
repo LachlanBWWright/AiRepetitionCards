@@ -36,6 +36,21 @@ export function AppSubjectTutor({
     store,
   });
   const { question, setQuestion, history, busy, ask, message: notice } = chat;
+  const starters =
+    model.tutorApi && !chat.loading && !question.trim() ? (
+      <View className="flex-row flex-wrap justify-center gap-2">
+        {subjectTutorStarters.map(({ label, prompt }) => (
+          <NativeButton
+            key={label}
+            label={label}
+            variant="secondary"
+            onPress={() => {
+              setQuestion(prompt);
+            }}
+          />
+        ))}
+      </View>
+    ) : null;
   return (
     <NativeChatRoom
       tools={<AppAgentHandover model={model} areaId={area.id} conversation={history} />}
@@ -57,26 +72,13 @@ export function AppSubjectTutor({
           <NativeButton
             label="AI settings"
             variant="secondary"
-            onPress={() => model.setActiveTab(NativeAppTab.Account)}
+            onPress={() => {
+              model.setActiveTab(NativeAppTab.Account);
+            }}
           />
         )
       }
-      starterActions={
-        model.tutorApi &&
-        !chat.loading &&
-        !question.trim() && (
-          <View className="flex-row flex-wrap justify-center gap-2">
-            {subjectTutorStarters.map(({ label, prompt }) => (
-              <NativeButton
-                key={label}
-                label={label}
-                variant="secondary"
-                onPress={() => setQuestion(prompt)}
-              />
-            ))}
-          </View>
-        )
-      }
+      starterActions={starters}
       afterMessages={
         <>
           {!model.tutorApi && (

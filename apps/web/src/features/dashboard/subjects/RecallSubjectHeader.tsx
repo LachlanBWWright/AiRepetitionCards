@@ -10,7 +10,12 @@ import {
 } from "@recall/ui-web/components/select";
 import { DashboardView } from "../navigation/dashboard-navigation";
 import type { RecallDashboardModel } from "../state/useRecallDashboardController";
-const modes = ["overview", "review", "tutor", "improve"] as const;
+const modes = [
+  { value: "overview", label: "Overview" },
+  { value: "review", label: "Review" },
+  { value: "tutor", label: "Tutor" },
+  { value: "improve", label: "Improve cards" },
+] as const;
 export function RecallSubjectHeader({ model }: { readonly model: RecallDashboardModel }) {
   const mode =
     model.activeView === DashboardView.Tutor
@@ -64,9 +69,9 @@ export function RecallSubjectHeader({ model }: { readonly model: RecallDashboard
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {modes.map((value) => (
+          {modes.map(({ value, label }) => (
             <SelectItem key={value} value={value}>
-              {value === "improve" ? "Improve cards" : value[0]?.toUpperCase() + value.slice(1)}
+              {label}
             </SelectItem>
           ))}
         </SelectContent>

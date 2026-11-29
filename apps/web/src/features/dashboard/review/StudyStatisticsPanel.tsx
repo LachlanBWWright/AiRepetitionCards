@@ -82,7 +82,7 @@ export function StudyStatisticsPanel({
         <p className="text-2xl font-semibold tabular-nums">
           {stats.trueRetention === null
             ? "No attempts yet"
-            : `${stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} of ${stats.retentionAttempts} recalled`}
+            : `${String(stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0))} of ${String(stats.retentionAttempts)} recalled`}
         </p>
         <p className="text-sm text-muted-foreground">
           {stats.trueRetention === null

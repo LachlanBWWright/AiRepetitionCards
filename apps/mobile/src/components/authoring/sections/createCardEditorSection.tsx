@@ -120,7 +120,9 @@ export function createCardEditorSection(
         locked={locked}
         pending={pending}
         saveCard={saveCard}
-        onCancel={() => input.open(null)}
+        onCancel={() => {
+          input.open(null);
+        }}
       />
     ),
   };

@@ -108,7 +108,9 @@ export function NativeWorkspaceCardEditor({
           <NativeRichTextEditor
             label="Question"
             showFormatting={activeField === "question"}
-            onFocus={() => setActiveField("question")}
+            onFocus={() => {
+              setActiveField("question");
+            }}
             media={editor.content.media}
             value={editor.content.front}
             disabled={locked}
@@ -119,7 +121,9 @@ export function NativeWorkspaceCardEditor({
           <NativeRichTextEditor
             label="Answer"
             showFormatting={activeField === "answer"}
-            onFocus={() => setActiveField("answer")}
+            onFocus={() => {
+              setActiveField("answer");
+            }}
             media={editor.content.media}
             value={editor.content.back}
             disabled={locked}
@@ -133,7 +137,9 @@ export function NativeWorkspaceCardEditor({
           <NativeRichTextEditor
             label="Cloze text"
             showFormatting={activeField === "cloze"}
-            onFocus={() => setActiveField("cloze")}
+            onFocus={() => {
+              setActiveField("cloze");
+            }}
             value={editor.content.cloze?.text ?? ""}
             onChange={changeClozeText}
             media={editor.content.media}
@@ -158,7 +164,9 @@ export function NativeWorkspaceCardEditor({
         <NativeRichTextEditor
           label="Explanation (optional)"
           showFormatting={activeField === "explanation"}
-          onFocus={() => setActiveField("explanation")}
+          onFocus={() => {
+            setActiveField("explanation");
+          }}
           value={editor.content.explanation ?? ""}
           media={editor.content.media}
           disabled={locked}

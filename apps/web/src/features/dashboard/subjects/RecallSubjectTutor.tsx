@@ -36,6 +36,24 @@ export function RecallSubjectTutor({
   );
   const chat = useSubjectTutor({ api, area, disabled, store });
   const { history, question, setQuestion, busy, message, ask } = chat;
+  const starters =
+    !disabled && !chat.loading && !question.trim() ? (
+      <div className="flex flex-wrap justify-center gap-2">
+        {subjectTutorStarters.map(({ label, prompt }) => (
+          <Button
+            key={label}
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setQuestion(prompt);
+            }}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+    ) : null;
   return (
     <ChatRoom
       tools={renderHandover?.(history)}
@@ -55,25 +73,7 @@ export function RecallSubjectTutor({
       failedTurn={chat.failedTurn}
       onRetry={chat.retry}
       setupAction={setupAction}
-      starterActions={
-        !disabled &&
-        !chat.loading &&
-        !question.trim() && (
-          <div className="flex flex-wrap justify-center gap-2">
-            {subjectTutorStarters.map(({ label, prompt }) => (
-              <Button
-                key={label}
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setQuestion(prompt)}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
-        )
-      }
+      starterActions={starters}
       afterMessages={
         <>
           {unavailableReason && (

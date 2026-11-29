@@ -48,13 +48,13 @@ The only recovery action looks like another line of body text. Use the shared li
 
 ## Storybook coverage
 
-| Area | Reviewed coverage |
-| --- | --- |
-| Subjects, search, library and authoring | Dashboard routes and native panels, filters, drafts, duplicates, history, media, cloze and occlusion |
-| Review, scheduling and insights | Reveal and rate, saving and retry, caught-up, history, statistics, activities and native study controls |
-| Tutor and study materials | Web and native conversation, practice, proposal approval, usage limits, materials, notebook and external AI handover |
-| Account and platform settings | Sign-in, account ownership, deletion, sync recovery, AI connection, budgets, and reminders |
-| Import and sharing | Anki and portable transfer, backup, public discovery, releases, access failures, updates and operator moderation |
+| Area                                    | Reviewed coverage                                                                                                    |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Subjects, search, library and authoring | Dashboard routes and native panels, filters, drafts, duplicates, history, media, cloze and occlusion                 |
+| Review, scheduling and insights         | Reveal and rate, saving and retry, caught-up, history, statistics, activities and native study controls              |
+| Tutor and study materials               | Web and native conversation, practice, proposal approval, usage limits, materials, notebook and external AI handover |
+| Account and platform settings           | Sign-in, account ownership, deletion, sync recovery, AI connection, budgets, and reminders                           |
+| Import and sharing                      | Anki and portable transfer, backup, public discovery, releases, access failures, updates and operator moderation     |
 
 The native tutor now lives inside Subject. The two obsolete shell stories targeted a removed top-level route and have been removed from Storybook and its capture catalog. The native tutor component stories remain. Native Home now renders the production subject browser with populated and empty workspaces. Public deck discovery uses the production native panel. The native shell fixture still composes legacy panels in several tabs. Coverage at the current route level needs the full Subject workspace, including Tutor and Improve. Native OS behavior, Electron IPC, real authentication and backend operations require separate integration verification.
 

@@ -17,18 +17,20 @@ export function useReviewActivityInteraction(cardId: string | undefined) {
   return {
     open: current?.open ?? false,
     accepted: current?.accepted ?? false,
-    onOpenChange: (open: boolean) =>
+    onOpenChange: (open: boolean) => {
       setState((previous) => ({
         cardId,
         open,
         accepted: previous?.cardId === cardId && Boolean(previous?.accepted),
-      })),
-    onAccepted: () =>
+      }));
+    },
+    onAccepted: () => {
       setState((previous) => ({
         cardId,
         open: previous?.cardId === cardId && Boolean(previous?.open),
         accepted: true,
-      })),
+      }));
+    },
   };
 }
 
@@ -44,10 +46,8 @@ export function NativeReviewActivityCard({
     <View>
       <NativeTodayScreenReviewCard
         {...props}
-        automationPaused={Boolean(
-          props.automationPaused || interaction.open || interaction.accepted,
-        )}
-        interactionPaused={Boolean(props.interactionPaused || interaction.open)}
+        automationPaused={props.automationPaused || interaction.open || interaction.accepted}
+        interactionPaused={props.interactionPaused || interaction.open}
       />
       {activities && (
         <NativeReviewLearningActivities

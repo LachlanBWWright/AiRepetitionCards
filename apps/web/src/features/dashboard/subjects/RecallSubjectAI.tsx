@@ -38,8 +38,7 @@ function SubjectAIContent({
       variant="secondary"
       size="sm"
       onClick={(event) => {
-        model.accountSettingsReturnFocus.current = event.currentTarget;
-        model.setAccountSettingsOpen(true);
+        model.openAccountSettings(event.currentTarget);
       }}
     >
       AI settings

@@ -103,7 +103,7 @@ export function NativeStudyStatistics({
         <Text className="text-2xl font-bold text-recall-ink">
           {stats.trueRetention === null
             ? "No attempts yet"
-            : `${stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0)} of ${stats.retentionAttempts} recalled`}
+            : `${String(stats.calendar.reduce((sum, day) => sum + day.retentionPasses, 0))} of ${String(stats.retentionAttempts)} recalled`}
         </Text>
         <Text className="text-sm text-recall-muted">
           {stats.trueRetention === null

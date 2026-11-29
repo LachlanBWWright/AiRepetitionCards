@@ -134,7 +134,9 @@ export function useSubjectTutor({
     message,
     submittedTurn,
     failedTurn,
-    ask: () => submit(question),
+    ask: () => {
+      submit(question);
+    },
     retry: () => {
       if (failedTurn) submit(failedTurn.text);
     },
