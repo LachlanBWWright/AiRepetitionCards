@@ -23,6 +23,9 @@ import { KnowledgeAreaPublishingSubmitButton } from "./forms/KnowledgeAreaPublis
 import { KnowledgeAreaPublishingShareLink } from "./forms/KnowledgeAreaPublishingShareLink";
 import { KnowledgeAreaPublishingShareControls } from "./forms/KnowledgeAreaPublishingShareControls";
 
+const readDeck: NonNullable<KnowledgeAreaPublishingProps["readSharedDeck"]> = (id) =>
+  deckSharingApi.read(id);
+
 export function KnowledgeAreaPublishing({
   area,
   embedded = false,
@@ -30,7 +33,7 @@ export function KnowledgeAreaPublishing({
   onFork,
   onUpdate,
   transport = publishingApi,
-  readSharedDeck = deckSharingApi.read,
+  readSharedDeck = readDeck,
   mediaGateway = publishedMediaGateway,
   mediaStore = browserMediaStore,
   initialPublication,

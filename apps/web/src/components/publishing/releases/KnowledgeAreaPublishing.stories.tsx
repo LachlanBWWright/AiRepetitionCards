@@ -83,6 +83,8 @@ const mockMediaStore: MediaStore = {
   delete: () => Effect.void,
   list: Effect.succeed(mediaAsset ? [mediaAsset.reference] : []),
 };
+const readStoryDeck = (id: string) => deckSharingStoryApi.read(id);
+
 function PublishingStory({
   review = false,
   media = false,
@@ -167,7 +169,7 @@ function PublishingStory({
       onFork={() => !forkRecovery}
       {...(forkRecovery ? { initialForkRecovery: "local-save-failure" as const } : {})}
       transport={mockTransport}
-      readSharedDeck={deckSharingStoryApi.read}
+      readSharedDeck={readStoryDeck}
       mediaGateway={mockMediaGateway}
       mediaStore={mockMediaStore}
       {...(review || lifecycle
