@@ -141,30 +141,38 @@ try {
   if (!startup.ok) {
     runError = startup.message;
   } else {
-    const entries = Object.values(startup.index?.entries ?? {});
-    browser = await chromium.launch({ headless: true });
-    const indexedIds = new Set(
-      entries.filter((entry) => entry.type === "story").map((entry) => entry.id),
+    const entries = Object.values(startup.index?.entries ?? {}).filter(
+      (entry) => entry.type === "story",
     );
+    browser = await chromium.launch({ headless: true });
+    const indexedIds = new Set(entries.map((entry) => entry.id));
     const missingIds = [...requestedIds].filter((id) => !indexedIds.has(id));
     if (missingIds.length) runError = `Storybook IDs not found: ${missingIds.join(", ")}`;
-    const requestedKeys = new Set(requested.map((shot) => `${shot.title}\0${shot.name}`));
-    const additionalStories = entries
-      .filter((entry) => entry.type === "story")
-      .filter((entry) => !requestedKeys.has(`${entry.title}\0${entry.name}`))
+    const storyKey = ({ title, name }) => `${title}\0${name}`;
+    const presets = new Map(requested.map((shot) => [storyKey(shot), shot]));
+    const indexedKeys = new Set(entries.map(storyKey));
+    const unusedPresets = [...presets.keys()].filter((key) => !indexedKeys.has(key));
+    if (unusedPresets.length)
+      console.log(
+        `Ignoring ${unusedPresets.length} screenshot presets absent from the built index.`,
+      );
+    const primaryShots = entries
+      .filter((entry) => requestedIds.size === 0 || requestedIds.has(entry.id))
       .sort(
         (left, right) =>
           left.title.localeCompare(right.title) || left.name.localeCompare(right.name),
       )
       .map((entry) => ({
-        title: entry.title,
-        name: entry.name,
-        file: `${entry.id}.png`,
-        viewport: /native|mobile/i.test(entry.title)
-          ? { width: 390, height: 1000 }
-          : { width: 1440, height: 1000 },
+        ...(presets.get(storyKey(entry)) ?? {
+          title: entry.title,
+          name: entry.name,
+          file: `${entry.id}.png`,
+          viewport: /native|mobile/i.test(entry.title)
+            ? { width: 390, height: 1000 }
+            : { width: 1440, height: 1000 },
+        }),
+        storyId: entry.id,
       }));
-    const primaryShots = [...requested, ...additionalStories];
     const screenshots = primaryShots.flatMap((shot) => [
       shot,
       {
@@ -180,15 +188,6 @@ try {
     const failedStories = [];
 
     for (const shot of screenshots) {
-      const story = entries.find(
-        (entry) => entry.type === "story" && entry.title === shot.title && entry.name === shot.name,
-      );
-      if (requestedIds.size > 0 && (!story || !requestedIds.has(story.id))) continue;
-      if (!story) {
-        failedStories.push(`${shot.title} · ${shot.name}: story not found in Storybook index`);
-        continue;
-      }
-
       const page = await browser.newPage({
         viewport: shot.viewport,
         deviceScaleFactor: 1,
@@ -202,7 +201,7 @@ try {
       });
       let captureError;
       try {
-        await page.goto(`${baseUrl}/iframe.html?id=${story.id}&viewMode=story`, {
+        await page.goto(`${baseUrl}/iframe.html?id=${shot.storyId}&viewMode=story`, {
           waitUntil: "networkidle",
         });
         await page.waitForFunction(
@@ -254,7 +253,7 @@ try {
         contentHeight: document.documentElement.scrollHeight,
       }));
       captureResults.push({
-        storyId: story.id,
+        storyId: shot.storyId,
         title: shot.title,
         name: shot.name,
         file: shot.file,
